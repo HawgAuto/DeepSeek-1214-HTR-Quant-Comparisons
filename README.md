@@ -2,6 +2,8 @@
 
 Apples-to-apples **KLD4** benchmark comparing **HTR-W1.1** quantizations (`1.55v1`, `1.65`, `K3Plus`) against community **EXL3 / SAGE-REXL3** releases (`SAGE 1.55`, `Mia 1.55`, `tekosML 1.60`) on the official FP8/FP4 [DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) teacher.
 
+![DeepSeek-V4.1-Flash-1214 Full-Range Fidelity Map](charts/00_full_range_fidelity_map.png)
+
 ### Key Takeaways
 
 - **HTR 1.55v1 (`1.552 bpw`)** cuts 6-domain overlap-free KL by **-27.5% vs SAGE**, **-35.5% vs Mia**, and **-44.3% vs tekosML** (`0.2055` vs `0.2836` / `0.3186` / `0.3690`).

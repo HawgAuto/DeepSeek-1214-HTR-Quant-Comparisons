@@ -553,8 +553,71 @@ def chart4_tail_fidelity_quantiles(items: list[dict]):
     print(f"wrote {out}")
 
 
+def chart0_full_range_fidelity_hero(items: list[dict]):
+    fig, ax = plt.subplots(figsize=(11.2, 6.6), dpi=220)
+    fig.subplots_adjust(left=0.095, right=0.965, top=0.80, bottom=0.145)
+    style_ax(ax, "both")
+
+    by_key = {it["key"]: it for it in items}
+    htr_all = [by_key["htr_k3"], by_key["htr_165"], by_key["htr_155v1"]]
+    ax.plot([z["data"]["overlap_free"]["6DOM_OVERALL"]["kl_mean"] for z in htr_all],
+            [z["data"]["overlap_free"]["6DOM_OVERALL"]["top1_pct"] for z in htr_all],
+            color="#0284C7", linestyle="--", linewidth=1.9, alpha=0.72, zorder=2)
+
+    offsets = {
+        "htr_k3":    (18, -2, "left", "center"),
+        "htr_165":   (-16, 18, "right", "bottom"),
+        "htr_155v1": (18, 12, "left", "bottom"),
+        "sage":      (16, 26, "left", "bottom"),
+        "mia":       (-24, -4, "right", "center"),
+        "tekos":     (-14, -22, "right", "top"),
+    }
+    for it in items:
+        o = it["data"]["overlap_free"]["6DOM_OVERALL"]
+        kl, t1 = o["kl_mean"], o["top1_pct"]
+        sz = 260 if it["hero"] else 190
+        ax.scatter(kl, t1, s=sz, color=it["color"], marker=it["marker"],
+                   edgecolors="#1E3A8A" if it["hero"] else "white",
+                   linewidths=2.2 if it["hero"] else 1.4, zorder=4)
+        dx, dy, ha, va = offsets[it["key"]]
+        bpw_str = f"{it['bpw']:.3f}" if it["key"] == "htr_k3" else f"{it['bpw']:.2f}"
+        ax.annotate(
+            f"{it['short']} ({bpw_str} bpw)\nKL {kl:.4f}  |  Top-1 {t1:.2f}%",
+            xy=(kl, t1), xytext=(dx, dy), textcoords="offset points",
+            ha=ha, va=va, fontsize=8.9,
+            fontweight="bold" if it["hero"] else "medium", color=TEXT,
+            bbox=dict(boxstyle="round,pad=0.28", fc="white", ec=it["color"], alpha=0.96, lw=1.3 if it["hero"] else 0.9),
+            arrowprops=dict(arrowstyle="-", color=it["color"], lw=1.15, alpha=0.85),
+            zorder=5,
+        )
+
+    ax.set_xlim(0.035, 0.405)
+    ax.set_ylim(78.2, 94.5)
+    ax.set_xlabel("Overlap-Free Mean KL Divergence  (lower is better  ←)", fontsize=10.8)
+    ax.set_ylabel("Overlap-Free Top-1 Teacher Agreement %  (higher is better  ↑)", fontsize=10.8)
+    ax.text(0.045, 79.1, "← Better fidelity (upper-left)", ha="left", va="bottom",
+            fontsize=8.9, color=MUTED, style="italic")
+
+    leg_handles = [
+        plt.Line2D([0], [0], marker="o", color="w", markerfacecolor="#2563EB", markersize=9.5, label="HTR-W1.1 (lm4 4-bit Engram)"),
+        plt.Line2D([0], [0], marker="D", color="w", markerfacecolor="#D97706", markersize=8.5, label="SAGE-REXL3 (raw FP8 Engram)"),
+        plt.Line2D([0], [0], marker="s", color="w", markerfacecolor="#EA580C", markersize=8.5, label="Mia EXL3 (raw FP8 Engram)"),
+        plt.Line2D([0], [0], marker="^", color="w", markerfacecolor="#DC2626", markersize=9.5, label="tekosML EXL3 (raw FP8 Engram)"),
+    ]
+    fig.legend(handles=leg_handles, loc="upper center", bbox_to_anchor=(0.53, 0.892),
+               ncol=4, frameon=True, facecolor="white", edgecolor=BORDER, fontsize=8.3, columnspacing=1.2)
+    fig.suptitle("DeepSeek-V4.1-Flash-1214  —  Full-Range Fidelity Map (HTR vs EXL3)",
+                 fontsize=14.8, fontweight="bold", y=0.958, x=0.53)
+    add_footer(fig, y=0.015)
+    out = OUT_DIR / "00_full_range_fidelity_map.png"
+    fig.savefig(out, dpi=220, bbox_inches="tight", pad_inches=0.25)
+    plt.close(fig)
+    print(f"wrote {out}")
+
+
 def main():
     items = load_all()
+    chart0_full_range_fidelity_hero(items)
     chart1_overall_dashboard(items)
     chart2_per_domain_breakdown(items)
     chart3_bpw_efficiency_frontier(items)
