@@ -15,9 +15,9 @@ Apples-to-apples **KLD4** benchmark comparing **HTR-W1.1** quantizations (`1.55v
 
 | Model | Routed bpw | Engram Evaluated | Hugging Face Repo | Raw Report |
 |---|---:|---|---|---|
-| **HTR K3Plus** | `3.125` | lm4 4-bit (~103 GiB) | [`hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-K3Plus`](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-K3Plus) | [`data/k3plus_kld4_report.json`](data/k3plus_kld4_report.json) |
-| **HTR 1.65** | `1.645` | lm4 4-bit (~103 GiB) | [`hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.65bpw`](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.65bpw) | [`data/k165_kld4_report.json`](data/k165_kld4_report.json) |
-| **HTR 1.55v1** | `1.552` | lm4 4-bit (~103 GiB) | [`hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1`](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1) | [`data/k155_v1_control_kld4_report.json`](data/k155_v1_control_kld4_report.json) |
+| **HTR K3Plus** | `3.125` | lm4 4-bit (~103 GiB) | [`hstolte/DeepSeek-V4.1-Flash-1214-HTR-3.125BPW`](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-3.125BPW) | [`data/k3plus_kld4_report.json`](data/k3plus_kld4_report.json) |
+| **HTR 1.65** | `1.645` | lm4 4-bit (~103 GiB) | [`hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.65BPW`](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.65BPW) | [`data/k165_kld4_report.json`](data/k165_kld4_report.json) |
+| **HTR 1.55v1** | `1.552` | lm4 4-bit (~103 GiB) | [`hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.55BPW`](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.55BPW) | [`data/k155_v1_control_kld4_report.json`](data/k155_v1_control_kld4_report.json) |
 | **SAGE 1.55** | `1.550` | raw FP8 (~189 GiB) | [`vcruz305/DSV4.1-Flash-1214-SAGE-REXL3-1.55bpw`](https://huggingface.co/vcruz305/DSV4.1-Flash-1214-SAGE-REXL3-1.55bpw) | [`data/vcruz305_sage_rexl3_155_kld4_report.json`](data/vcruz305_sage_rexl3_155_kld4_report.json) |
 | **Mia 1.55** | `1.550` | raw FP8 (~189 GiB) | [`Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark`](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark) | [`data/mia_exl3_155_fp8_engram_kld4_report.json`](data/mia_exl3_155_fp8_engram_kld4_report.json) |
 | **tekosML 1.60** | `1.600` | raw FP8 (~189 GiB) | [`tekosML/DeepSeek-V4.1-Flash-1214-EXL3-1.60bpw`](https://huggingface.co/tekosML/DeepSeek-V4.1-Flash-1214-EXL3-1.60bpw) | [`data/tekosml_exl3_160_kld4_report.json`](data/tekosml_exl3_160_kld4_report.json) |
