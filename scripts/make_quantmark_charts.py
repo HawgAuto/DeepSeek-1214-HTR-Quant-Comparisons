@@ -196,6 +196,106 @@ def chart_05_leaderboard(models):
     print(f"Saved {out}")
 
 
+def chart_05b_fidelity_leaderboard(models):
+    import math
+    for m in models:
+        bd = m["by_domain"]
+        mk = sum(v["kl_nats"] for v in bd.values()) / len(bd)
+        m["_macro_kl"] = mk
+        m["_fid"] = 100.0 * math.exp(-mk)
+        m["_tier"] = (
+            "S" if m["_fid"] >= 97.0 else
+            "A" if m["_fid"] >= 95.0 else
+            "B" if m["_fid"] >= 92.0 else
+            "C" if m["_fid"] >= 88.0 else "D"
+        )
+
+    ms = sorted(models, key=lambda m: m["_fid"])
+    n = len(ms)
+    fig, ax = plt.subplots(figsize=(13.5, 13.8), dpi=180)
+    y = np.arange(n)
+
+    # Subtle Tier vertical reference bands
+    for x0, x1, col, lbl in [
+        (55.0, 88.0, "#F8FAFC", "D"),
+        (88.0, 92.0, "#FFFBEB", "C"),
+        (92.0, 95.0, "#EFF6FF", "B"),
+        (95.0, 97.0, "#ECFEFF", "A"),
+        (97.0, 100.0, "#ECFDF5", "S"),
+    ]:
+        ax.axvspan(x0, x1, color=col, alpha=0.55, zorder=0)
+        ax.text((x0 + x1) / 2.0, n - 0.15, f"Tier {lbl}", ha="center", va="bottom",
+                fontsize=7.3, fontweight="bold", color=MUTED, clip_on=False)
+
+    for xv in [88.0, 92.0, 95.0, 97.0]:
+        ax.axvline(xv, color="#CBD5E1", linewidth=0.8, linestyle="--", zorder=1)
+
+    for i, m in enumerate(ms):
+        is_htr = m["format"] == "htr"
+        c = HTR_COLORS[m["arm"]] if is_htr else FMT_STYLE[m["format"]]["color"]
+        alpha = 1.0 if is_htr else 0.78
+        fid = m["_fid"]
+        bh = 0.74 if is_htr else 0.62
+        ax.barh(i, fid, height=bh, color=c, alpha=alpha,
+                edgecolor=TEXT if is_htr else "none", linewidth=1.1 if is_htr else 0.0, zorder=3)
+        if is_htr:
+            ax.axhspan(i - 0.48, i + 0.48, color=c, alpha=0.09, zorder=2)
+        dg = f"{m['disk_size_gib']:.1f} GiB" if m["disk_size_gib"] else "-"
+        rb = f"{m['routed_bpw']:.2f} bpw" if m["routed_bpw"] else "-"
+        txt = f"{fid:.2f}% [{m['_tier']}]   ({dg} | {rb})"
+        ax.text(fid + 0.22, i, txt, va="center", ha="left",
+                fontsize=7.3 if is_htr else 6.6,
+                fontweight="bold" if is_htr else "normal",
+                color=TEXT if is_htr else MUTED)
+
+    ylabels = []
+    for i, m in enumerate(ms):
+        rk = n - i
+        lbl = m["label"].replace("DeepSeek-V4.1-Flash ", "").replace(" (lm4 Engram)", "")
+        if len(lbl) > 36:
+            lbl = lbl[:34] + "..."
+        ylabels.append(f"#{rk:<2}  {lbl}")
+
+    ax.set_yticks(y)
+    ax.set_yticklabels(ylabels, fontsize=7.2)
+    for tick, m in zip(ax.get_yticklabels(), ms):
+        if m["format"] == "htr":
+            tick.set_fontweight("bold")
+            tick.set_color(HTR_COLORS[m["arm"]])
+
+    ax.set_xlim(55, 110.5)
+    ax.set_ylim(-0.7, n - 0.3)
+    ax.set_xlabel("QuantMark Fidelity %  =  100 × exp(−macro_all_kl)  —  higher is better →", fontsize=10, fontweight="bold", labelpad=8)
+    ax.grid(axis="x", color=GRID, linewidth=0.7, zorder=0)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    # Dynamic ranks for legend
+    rk_map = {m["arm"]: n - i for i, m in enumerate(ms)}
+    handles = [
+        mpatches.Patch(color="#0F766E", label=f"HTR-W1.1 3.125 (#{rk_map['htr-w11-3.125']} overall, Tier A)"),
+        mpatches.Patch(color="#0284C7", label=f"HTR-W1.1 1.65 (#{rk_map['htr-w11-1.65']}, Tier D)"),
+        mpatches.Patch(color="#2563EB", label=f"HTR-W1.1 1.55 (#{rk_map['htr-w11-1.55']}, smallest disk)"),
+        mpatches.Patch(color=FMT_STYLE["cvq"]["color"], alpha=0.88, label=f"Ciru CVQ v2.3† (#{rk_map['ciru-cvq-v23-2.58bpw']}, vs Native RCS)"),
+        mpatches.Patch(color=FMT_STYLE["exlr8"]["color"], alpha=0.78, label="EXLR8"),
+        mpatches.Patch(color=FMT_STYLE["exl3"]["color"], alpha=0.78, label="EXL3 / SAGE-REXL3"),
+        mpatches.Patch(color=FMT_STYLE["gguf"]["color"], alpha=0.78, label="GGUF"),
+    ]
+    ax.legend(handles=handles, loc="lower right", frameon=True, facecolor="#FFFFFF",
+              edgecolor=BORDER, fontsize=8.0, ncol=2)
+
+    fig.suptitle("QuantMark Full Fidelity Leaderboard — DeepSeek-V4.1-Flash-1214 (46 Models)",
+                 fontsize=14.5, fontweight="bold", y=0.978)
+    ax.set_title("Official Fidelity % = 100 × exp(−macro_all_kl) across 10 domains (71,874 tokens) — sorted best to worst",
+                 fontsize=9.8, color=MUTED, pad=18)
+    fig.text(0.5, 0.008, FOOTER_TOP1, ha="center", va="bottom", fontsize=6.6, color=MUTED)
+    fig.subplots_adjust(left=0.255, right=0.975, top=0.935, bottom=0.055)
+    out = OUT_DIR / "05b_quantmark_full_leaderboard_fidelity.png"
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    print(f"Saved {out}")
+
+
 def chart_06_disk_pareto(models):
     fig, ax = plt.subplots(figsize=(12.8, 7.6), dpi=180)
 
@@ -491,6 +591,7 @@ def main():
     models = load_models()
     print(f"Loaded {len(models)} models from {DATA_PATH}")
     chart_05_leaderboard(models)
+    chart_05b_fidelity_leaderboard(models)
     chart_06_disk_pareto(models)
     chart_07_routed_bpw_frontier(models)
     chart_08_per_domain_heatmap(models)
