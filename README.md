@@ -36,8 +36,8 @@ Evaluated on the [`kindlingai/quantmark`](https://github.com/kindlingai/quantmar
 #### 1. Full 46-Model Leaderboard (Exact Top-1 Match Rate)
 ![QuantMark Full 46-Model Leaderboard](charts/05_quantmark_full_leaderboard_top1.png)
 
-#### 1b. Full 46-Model Fidelity Leaderboard (`100 × exp(−macro_all_kl)`)
-![QuantMark Full 46-Model Fidelity Leaderboard](charts/05b_quantmark_full_leaderboard_fidelity.png)
+#### 1b. Full 46-Model Fidelity × Size Efficiency Leaderboard (`Fidelity % / GiB`)
+![QuantMark Full 46-Model Fidelity x Size Leaderboard](charts/05c_quantmark_full_leaderboard_fidelity_x_size.png)
 
 #### 2. Storage Efficiency Frontier (Total Disk Footprint vs Top-1)
 ![QuantMark Disk Footprint Pareto Frontier](charts/06_quantmark_disk_size_pareto.png)
