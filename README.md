@@ -160,6 +160,74 @@ Evaluated on the [`kindlingai/quantmark`](https://github.com/kindlingai/quantmar
 
 </details>
 
+
+#### 7. Top-1 Teacher Agreement vs Mean KL Divergence (All 45 Models)
+![QuantMark Top-1 vs KL Divergence](charts/11_quantmark_top1_vs_kl.png)
+
+Across the **42 exact full-vocab community receipts** on QuantMark, Top-1 agreement and KL divergence follow an exceptionally tight monotonic relationship (`Spearman ρ = -0.9984`, `Pearson r = -0.9677`, **`√KL` linear fit `R² = 0.9987`**):
+
+- Fit (exact community receipts only, `n = 42`): **`Top-1% = 99.8368 − 38.6676 · √KL`**
+- **HTR-W1.1*** points sit left of the curve because their published KL values are **top-20 intersection lower bounds** (`<= exact full-vocab KL`):
+
+| Model | Disk (GiB) | Routed bpw | Top-1 ↑ | Reported KL* (top-20 LB) | Curve-Implied Exact KL | Δ (LB − Implied) |
+|---|---:|---:|---:|---:|---:|---:|
+| **HTR-W1.1 3.125 (lm4 Engram)** | `307.6` | `3.125` | **`91.84%`** | `0.0304*` | `~0.0428` | `-0.0124` |
+| **HTR-W1.1 1.65 (lm4 Engram)** | `213.9` | `1.645` | **`81.82%`** | `0.1568*` | `~0.2170` | `-0.0602` |
+| **HTR-W1.1 1.55 (lm4 Engram)** | `208.0` | `1.552` | **`81.11%`** | `0.1704*` | `~0.2345` | `-0.0641` |
+
+<details>
+<summary><strong>Full 45-Model Table — Top-1 vs Mean KL Divergence (Sorted by Top-1)</strong></summary>
+
+| # | Model | Format | Disk (GiB) | Routed bpw | Top-1 ↑ | Mean KL (nats) ↓ | Curve-Implied KL | Δ (KL − Implied) |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | Unsloth UD-Q4_K_XL | `gguf` | `472.0` | `4.250` | `94.63%` | `0.0192` | `0.0181` | `+0.0011` |
+| 2 | Xylolabs MXFP4_MOE | `gguf` | `403.2` | `4.250` | `94.63%` | `0.0204` | `0.0181` | `+0.0023` |
+| 3 | AtomicChat AD-MXFP4 | `gguf` | `403.3` | `4.250` | `94.63%` | `0.0203` | `0.0181` | `+0.0021` |
+| 4 | mxxm-t MXFP4-E8 | `gguf` | `473.1` | `4.250` | `94.63%` | `0.0198` | `0.0181` | `+0.0016` |
+| 5 | mxxm-t MXFP4 | `gguf` | `375.8` | `4.250` | `94.35%` | `0.0228` | `0.0201` | `+0.0026` |
+| 6 | EXLR8 (k4) | `exlr8` | `451.4` | `4.000` | `93.85%` | `0.0245` | `0.0240` | `+0.0005` |
+| 7 | Unsloth UD-Q3_K_XL | `gguf` | `457.5` | `3.997` | `93.75%` | `0.0246` | `0.0248` | `-0.0001` |
+| 8 | Unsloth UD-IQ3_S | `gguf` | `394.5` | `3.729` | `93.14%` | `0.0296` | `0.0300` | `-0.0004` |
+| 9 | AtomicChat AD-Q3_K | `gguf` | `349.5` | `3.763` | `92.78%` | `0.0347` | `0.0333` | `+0.0014` |
+| 10 | EXLR8 (k3) | `exlr8` | `388.2` | `3.000` | `92.31%` | `0.0386` | `0.0379` | `+0.0007` |
+| 11 | EXLR8 (2.93 bpw) | `exlr8` | `383.4` | `2.925` | `91.88%` | `0.0417` | `0.0424` | `-0.0007` |
+| 12 | **HTR-W1.1 3.125 (lm4 Engram)** | `htr` | `307.6` | `3.125` | `91.84%` | `0.0304*` | `0.0428` | `-0.0124` |
+| 13 | OpenferenceLabs Q4_K_M | `gguf` | `414.3` | `4.844` | `91.64%` | `0.0445` | `0.0449` | `-0.0004` |
+| 14 | EXLR8 (2.85 bpw) | `exlr8` | `378.4` | `2.846` | `91.54%` | `0.0441` | `0.0460` | `-0.0020` |
+| 15 | SAGE REXL3 2.84bpw (2x Spark) | `exl3` | `383.1` | `2.840` | `91.46%` | `0.0470` | `0.0469` | `+0.0001` |
+| 16 | Mia-AiLab EXL3 v3 (2.92bpw) | `exl3` | `387.1` | `2.900` | `90.92%` | `0.0516` | `0.0531` | `-0.0016` |
+| 17 | EXLR8 (k2p5) | `exlr8` | `356.5` | `2.500` | `90.62%` | `0.0569` | `0.0569` | `+0.0000` |
+| 18 | micachi EXL3 2.8bpw | `exl3` | `378.6` | `2.772` | `90.51%` | `0.0565` | `0.0581` | `-0.0016` |
+| 19 | EXLR8 (2.55 bpw) | `exlr8` | `359.4` | `2.546` | `90.34%` | `0.0563` | `0.0603` | `-0.0040` |
+| 20 | magnitudedev IQ3_XXS | `gguf` | `303.5` | `3.062` | `90.21%` | `0.0621` | `0.0620` | `+0.0001` |
+| 21 | Unsloth UD-Q2_K_XL | `gguf` | `311.8` | `2.813` | `89.63%` | `0.0677` | `0.0697` | `-0.0020` |
+| 22 | Mia-AiLab EXL3 2xRTX-PRO-6000 (2.53bpw) | `exl3` | `360.1` | `2.500` | `89.21%` | `0.0738` | `0.0755` | `-0.0017` |
+| 23 | AtomicChat AD-Q2_K | `gguf` | `303.3` | `3.031` | `88.86%` | `0.0797` | `0.0806` | `-0.0008` |
+| 24 | AtomicChat AD-IQ2_XS | `gguf` | `286.2` | `2.763` | `88.15%` | `0.0913` | `0.0913` | `+0.0000` |
+| 25 | EXLR8 (k2) | `exlr8` | `324.9` | `2.000` | `87.37%` | `0.0982` | `0.1039` | `-0.0058` |
+| 26 | Project Maya-M | `gguf` | `310.4` | `2.396` | `87.35%` | `0.1023` | `0.1044` | `-0.0021` |
+| 27 | Unsloth UD-IQ2_XXS | `gguf` | `279.8` | `2.309` | `87.08%` | `0.1057` | `0.1088` | `-0.0031` |
+| 28 | AtomicChat GSQ-RCO IQ2_XS | `gguf` | `272.1` | `2.579` | `86.90%` | `0.1100` | `0.1119` | `-0.0019` |
+| 29 | AtomicChat GSQ-RCO Q2_K-Fast | `gguf` | `282.8` | `2.749` | `86.88%` | `0.1063` | `0.1124` | `-0.0061` |
+| 30 | OpenferenceLabs Q3_K_M | `gguf` | `323.6` | `3.808` | `85.88%` | `0.1250` | `0.1302` | `-0.0052` |
+| 31 | Project Maya-S | `gguf` | `289.3` | `2.062` | `84.74%` | `0.1459` | `0.1524` | `-0.0065` |
+| 32 | Xylolabs 256GB | `gguf` | `208.3` | `2.206` | `84.71%` | `0.1569` | `0.1531` | `+0.0037` |
+| 33 | Unsloth UD-IQ1_M | `gguf` | `233.2` | `1.946` | `84.41%` | `0.1579` | `0.1591` | `-0.0012` |
+| 34 | magnitudedev IQ2_XXS | `gguf` | `231.7` | `1.938` | `84.00%` | `0.1731` | `0.1677` | `+0.0054` |
+| 35 | AtomicChat AD-IQ1_M | `gguf` | `243.5` | `2.087` | `82.77%` | `0.2004` | `0.1949` | `+0.0055` |
+| 36 | AtomicChat GSQ-RCO IQ2_XXS | `gguf` | `231.9` | `1.944` | `82.04%` | `0.2121` | `0.2118` | `+0.0003` |
+| 37 | **HTR-W1.1 1.65 (lm4 Engram)** | `htr` | `213.9` | `1.645` | `81.82%` | `0.1568*` | `0.2170` | `-0.0602` |
+| 38 | SAGE REXL3 1.55bpw (1x Spark) | `exl3` | `298.3` | `1.544` | `81.74%` | `0.2225` | `0.2191` | `+0.0033` |
+| 39 | Unsloth UD-IQ1_S | `gguf` | `217.0` | `1.696` | `81.50%` | `0.2276` | `0.2249` | `+0.0027` |
+| 40 | **HTR-W1.1 1.55 (lm4 Engram)** | `htr` | `208.0` | `1.552` | `81.11%` | `0.1704*` | `0.2345` | `-0.0641` |
+| 41 | kaitchup dondon IQ1_S | `gguf` | `215.9` | `1.650` | `80.23%` | `0.2686` | `0.2571` | `+0.0115` |
+| 42 | Project Maya-XS | `gguf` | `259.0` | `1.613` | `79.44%` | `0.2740` | `0.2783` | `-0.0043` |
+| 43 | AtomicChat GSQ-RCO IQ1_M | `gguf` | `215.6` | `1.686` | `79.41%` | `0.2806` | `0.2791` | `+0.0015` |
+| 44 | Mia-AiLab EXL3 One-DGX-Spark (1.55bpw) | `exl3` | `297.3` | `1.550` | `79.16%` | `0.2879` | `0.2859` | `+0.0020` |
+| 45 | OpenferenceLabs Q2_K | `gguf` | `246.5` | `2.896` | `70.76%` | `0.5671` | `0.5655` | `+0.0016` |
+
+</details>
+
 ### Ultra-Low-Bit Tier (`≤ 1.75` Routed bpw — All 8 Models)
 
 | Rank | Model | Format | Disk (GiB) | Routed bpw | Top-1 ↑ |
