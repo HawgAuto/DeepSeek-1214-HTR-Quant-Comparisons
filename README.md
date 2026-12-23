@@ -1,6 +1,9 @@
-# DeepSeek-V4.1-Flash-1214 — HTR vs EXL3
+# DeepSeek-V4.1-Flash-1214 — HTR Quant Comparisons
 
-Apples-to-apples **KLD4** benchmark comparing **HTR-W1.1** quantizations (`1.55v1`, `1.65`, `K3Plus`) against community **EXL3 / SAGE-REXL3** releases (`SAGE 1.55`, `Mia 1.55`, `tekosML 1.60`) on the official FP8/FP4 [DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) teacher.
+Two complementary benchmarks comparing **HTR-W1.1** quantizations (`1.55`, `1.65`, `3.125`) against the broader **DeepSeek-V4.1-Flash-1214** community ecosystem (**EXLR8**, **EXL3 / SAGE-REXL3**, and **GGUF**):
+
+1. **QuantMark 45-Model Comparison** — 42 public [`kindlingai/quantmark`](https://github.com/kindlingai/quantmark) receipts + 3 HTR-W1.1 builds on the 70-row public teacher pack (`71,874` scored tokens).
+2. **KLD4 6-Domain Full-Vocab Benchmark (HTR vs EXL3)** — exact full-vocab `fp64` KL divergence against cached official FP8/FP4 teacher hidden states (`182,043` overlap-free tokens) vs `SAGE 1.55`, `Mia 1.55`, and `tekosML 1.60`.
 
 ![DeepSeek-V4.1-Flash-1214 Full-Range Fidelity Map](charts/00_full_range_fidelity_map.png)
 
@@ -10,6 +13,103 @@ Apples-to-apples **KLD4** benchmark comparing **HTR-W1.1** quantizations (`1.55v
 - **Beats all three EXL3 releases on every single one of the 6 domains** across both Mean KL and Top-1 teacher agreement.
 - **Stronger even with compressed Engram:** all three HTR builds were evaluated with **4-bit `lm4` Engram (~103 GiB)**, whereas all three community EXL3 builds were evaluated with lossless **raw FP8 Engram (~189 GiB)**.
 - **Reference Hessians published:** dense (`41` files incl. `head.safetensors`) + surviving MoE (`24` files across layers `12, 19, 20, 21, 22, 28`) + routing stats are available at [hstolte/DeepSeek-V4.1-Flash-1214-MaCa-Hessians](https://huggingface.co/datasets/hstolte/DeepSeek-V4.1-Flash-1214-MaCa-Hessians).
+
+---
+
+## Part 1: QuantMark 45-Model Comparison (HTR vs EXLR8, EXL3 & GGUF)
+
+Evaluated on the [`kindlingai/quantmark`](https://github.com/kindlingai/quantmark) public **DS41 `fast_core`** pack (`70` rows, `71,874` scored tokens across 10 domains) against teacher `deepseek-ai/DeepSeek-V4.1-Flash-1214@1589ebaad349c28fa53ee02584ff0b48c1728522`.
+
+> **Methodological Note (Read This First):**
+> - **Top-1 Teacher Match Rate is 100% exact apples-to-apples** across all 45 models (argmax does not depend on tail mass).
+> - **Mean KL (`*`)** for HTR-W1.1 builds is the **top-20 intersection-tail KL lower bound** (computed via Kindling's own `_compute_intersection_tail_kl_lower_bound()` because the public pack only ships the teacher's top-20 logprobs + tail mass, not all 129,280 vocab logits). Community QuantMark receipts report **exact full-vocab `fp64` KL**. Therefore, HTR KL values marked `*` are strictly `≤` their exact full-vocab KL.
+
+### Key QuantMark Takeaways
+
+- **HTR-W1.1 3.125 (`307.6 GiB`)**: **`91.84%`** exact Top-1 (**#12 / 45 overall**) — beats `Unsloth UD-Q2_K_XL` (`311.8 GiB`, `89.63%`) by **`+2.21 pts`** while being `4.2 GiB` smaller, and essentially matches `EXLR8 2.93bpw` (`383.4 GiB`, `91.88%`) while being **`75.8 GiB` smaller on disk**.
+- **HTR-W1.1 1.65 (`213.9 GiB`)**: **`81.82%`** exact Top-1 (**#37 / 45 overall**, **#1 among all 8 models `≤ 1.75` routed bpw**), edging `SAGE REXL3 1.55` (`298.3 GiB`, `81.74%`) at **`84.4 GiB` smaller** and beating `Unsloth UD-IQ1_S` (`217.0 GiB`, `81.50%`).
+- **HTR-W1.1 1.55 (`208.0 GiB`)**: **`81.11%`** exact Top-1 (**#40 / 45 overall**) — the **smallest total disk footprint on the entire 45-model board**.
+
+### QuantMark Visual Comparisons
+
+#### 1. Full 45-Model Leaderboard (Exact Top-1 Match Rate)
+![QuantMark Full 45-Model Leaderboard](charts/05_quantmark_full_leaderboard_top1.png)
+
+#### 2. Storage Efficiency Frontier (Total Disk Footprint vs Top-1)
+![QuantMark Disk Footprint Pareto Frontier](charts/06_quantmark_disk_size_pareto.png)
+
+#### 3. Routed MoE bpw Frontier (with ≤ 1.75 bpw Zoom Inset)
+![QuantMark Routed bpw Frontier](charts/07_quantmark_routed_bpw_frontier.png)
+
+#### 4. Per-Domain KL Heatmap (10 Domains, Tier-Matched Neighbors)
+![QuantMark Per-Domain Comparison Heatmap](charts/08_quantmark_per_domain_comparison.png)
+
+### Ultra-Low-Bit Tier (`≤ 1.75` Routed bpw — All 8 Models)
+
+| Rank | Model | Format | Disk (GiB) | Routed bpw | Top-1 ↑ |
+|---:|---|---|---:|---:|---:|
+| 1 | **HTR-W1.1 1.65 (lm4 Engram)** | `htr` | `213.9` | `1.645` | `81.82%` |
+| 2 | SAGE REXL3 1.55bpw (1x Spark) | `exl3` | `298.3` | `1.544` | `81.74%` |
+| 3 | Unsloth UD-IQ1_S | `gguf` | `217.0` | `1.696` | `81.50%` |
+| 4 | **HTR-W1.1 1.55 (lm4 Engram)** | `htr` | `208.0` | `1.552` | `81.11%` |
+| 5 | kaitchup dondon IQ1_S | `gguf` | `215.9` | `1.650` | `80.23%` |
+| 6 | Project Maya-XS | `gguf` | `259.0` | `1.613` | `79.44%` |
+| 7 | AtomicChat GSQ-RCO IQ1_M | `gguf` | `215.6` | `1.686` | `79.41%` |
+| 8 | Mia-AiLab EXL3 One-DGX-Spark (1.55bpw) | `exl3` | `297.3` | `1.550` | `79.16%` |
+
+### Full 45-Model Leaderboard (Raw Data: [`data/quantmark_ds41_comparison.json`](data/quantmark_ds41_comparison.json))
+
+| Rank | Model | Format | Disk (GiB) | Routed bpw | Top-1 ↑ | Mean KL ↓ | KL Mode |
+|---:|---|---|---:|---:|---:|---:|---|
+| 1 | [Unsloth UD-Q4_K_XL](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `472.0` | `4.250` | `94.63%` | `0.0192` | exact |
+| 2 | [Xylolabs MXFP4_MOE](https://huggingface.co/Xylolabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `403.2` | `4.250` | `94.63%` | `0.0204` | exact |
+| 3 | [AtomicChat AD-MXFP4](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `403.3` | `4.250` | `94.63%` | `0.0203` | exact |
+| 4 | [mxxm-t MXFP4-E8](https://huggingface.co/mxxm-t/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `473.1` | `4.250` | `94.63%` | `0.0198` | exact |
+| 5 | [mxxm-t MXFP4](https://huggingface.co/mxxm-t/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `375.8` | `4.250` | `94.35%` | `0.0228` | exact |
+| 6 | [DeepSeek-V4.1-Flash EXLR8 (k4)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `451.4` | `4.000` | `93.85%` | `0.0245` | exact |
+| 7 | [Unsloth UD-Q3_K_XL](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `457.5` | `3.997` | `93.75%` | `0.0246` | exact |
+| 8 | [Unsloth UD-IQ3_S](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `394.5` | `3.729` | `93.14%` | `0.0296` | exact |
+| 9 | [AtomicChat AD-Q3_K](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `349.5` | `3.763` | `92.78%` | `0.0347` | exact |
+| 10 | [DeepSeek-V4.1-Flash EXLR8 (k3)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `388.2` | `3.000` | `92.31%` | `0.0386` | exact |
+| 11 | [DeepSeek-V4.1-Flash EXLR8 (2.93 bpw)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `383.4` | `2.925` | `91.88%` | `0.0417` | exact |
+| 12 | [**HTR-W1.1 3.125 (lm4 Engram)**](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-3.125BPW) | `htr` | `307.6` | `3.125` | `91.84%` | `0.0304*` | top-20 LB* |
+| 13 | [OpenferenceLabs Q4_K_M](https://huggingface.co/OpenferenceLabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `414.3` | `4.844` | `91.64%` | `0.0445` | exact |
+| 14 | [DeepSeek-V4.1-Flash EXLR8 (2.85 bpw)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `378.4` | `2.846` | `91.54%` | `0.0441` | exact |
+| 15 | [SAGE REXL3 2.84bpw (2x Spark)](https://huggingface.co/vcruz305/DSV4.1-Flash-1214-SAGE-REXL3-2.84bpw) | `exl3` | `383.1` | `2.840` | `91.46%` | `0.0470` | exact |
+| 16 | [Mia-AiLab EXL3 v3 (2.92bpw)](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw) | `exl3` | `387.1` | `2.900` | `90.92%` | `0.0516` | exact |
+| 17 | [DeepSeek-V4.1-Flash EXLR8 (k2p5)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `356.5` | `2.500` | `90.62%` | `0.0569` | exact |
+| 18 | [micachi EXL3 2.8bpw](https://huggingface.co/micachi/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw) | `exl3` | `378.6` | `2.772` | `90.51%` | `0.0565` | exact |
+| 19 | [DeepSeek-V4.1-Flash EXLR8 (2.55 bpw)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `359.4` | `2.546` | `90.34%` | `0.0563` | exact |
+| 20 | [magnitudedev IQ3_XXS](https://huggingface.co/magnitudedev/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `303.5` | `3.062` | `90.21%` | `0.0621` | exact |
+| 21 | [Unsloth UD-Q2_K_XL](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `311.8` | `2.813` | `89.63%` | `0.0677` | exact |
+| 22 | [Mia-AiLab EXL3 2xRTX-PRO-6000 (2.53bpw)](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-2xRTX-PRO-6000) | `exl3` | `360.1` | `2.500` | `89.21%` | `0.0738` | exact |
+| 23 | [AtomicChat AD-Q2_K](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `303.3` | `3.031` | `88.86%` | `0.0797` | exact |
+| 24 | [AtomicChat AD-IQ2_XS](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `286.2` | `2.763` | `88.15%` | `0.0913` | exact |
+| 25 | [DeepSeek-V4.1-Flash EXLR8 (k2)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `324.9` | `2.000` | `87.37%` | `0.0982` | exact |
+| 26 | [Project Maya-M](https://huggingface.co/peasantsmith/DeepSeek-V4.1-Flash-1214-Maya-GGUF) | `gguf` | `310.4` | `2.396` | `87.35%` | `0.1023` | exact |
+| 27 | [Unsloth UD-IQ2_XXS](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `279.8` | `2.309` | `87.08%` | `0.1057` | exact |
+| 28 | [AtomicChat GSQ-RCO IQ2_XS](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `272.1` | `2.579` | `86.90%` | `0.1100` | exact |
+| 29 | [AtomicChat GSQ-RCO Q2_K-Fast](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `282.8` | `2.749` | `86.88%` | `0.1063` | exact |
+| 30 | [OpenferenceLabs Q3_K_M](https://huggingface.co/OpenferenceLabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `323.6` | `3.808` | `85.88%` | `0.1250` | exact |
+| 31 | [Project Maya-S](https://huggingface.co/peasantsmith/DeepSeek-V4.1-Flash-1214-Maya-GGUF) | `gguf` | `289.3` | `2.062` | `84.74%` | `0.1459` | exact |
+| 32 | [Xylolabs 256GB](https://huggingface.co/Xylolabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `208.3` | `2.206` | `84.71%` | `0.1569` | exact |
+| 33 | [Unsloth UD-IQ1_M](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `233.2` | `1.946` | `84.41%` | `0.1579` | exact |
+| 34 | [magnitudedev IQ2_XXS](https://huggingface.co/magnitudedev/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `231.7` | `1.938` | `84.00%` | `0.1731` | exact |
+| 35 | [AtomicChat AD-IQ1_M](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `243.5` | `2.087` | `82.77%` | `0.2004` | exact |
+| 36 | [AtomicChat GSQ-RCO IQ2_XXS](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `231.9` | `1.944` | `82.04%` | `0.2121` | exact |
+| 37 | [**HTR-W1.1 1.65 (lm4 Engram)**](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.65BPW) | `htr` | `213.9` | `1.645` | `81.82%` | `0.1568*` | top-20 LB* |
+| 38 | [SAGE REXL3 1.55bpw (1x Spark)](https://huggingface.co/vcruz305/DSV4.1-Flash-1214-SAGE-REXL3-1.55bpw) | `exl3` | `298.3` | `1.544` | `81.74%` | `0.2225` | exact |
+| 39 | [Unsloth UD-IQ1_S](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `217.0` | `1.696` | `81.50%` | `0.2276` | exact |
+| 40 | [**HTR-W1.1 1.55 (lm4 Engram)**](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.55BPW) | `htr` | `208.0` | `1.552` | `81.11%` | `0.1704*` | top-20 LB* |
+| 41 | [kaitchup dondon IQ1_S](https://huggingface.co/kaitchup/DeepSeek-V4.1-Flash-1214-dondon-GGUF) | `gguf` | `215.9` | `1.650` | `80.23%` | `0.2686` | exact |
+| 42 | [Project Maya-XS](https://huggingface.co/peasantsmith/DeepSeek-V4.1-Flash-1214-Maya-GGUF) | `gguf` | `259.0` | `1.613` | `79.44%` | `0.2740` | exact |
+| 43 | [AtomicChat GSQ-RCO IQ1_M](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `215.6` | `1.686` | `79.41%` | `0.2806` | exact |
+| 44 | [Mia-AiLab EXL3 One-DGX-Spark (1.55bpw)](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark) | `exl3` | `297.3` | `1.550` | `79.16%` | `0.2879` | exact |
+| 45 | [OpenferenceLabs Q2_K](https://huggingface.co/OpenferenceLabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `246.5` | `2.896` | `70.76%` | `0.5671` | exact |
+
+---
+
+## Part 2: KLD4 6-Domain Full-Vocab Benchmark (HTR vs EXL3)
 
 ## Models Evaluated
 
@@ -115,4 +215,5 @@ Apples-to-apples **KLD4** benchmark comparing **HTR-W1.1** quantizations (`1.55v
 ```bash
 python3 -m pip install matplotlib numpy
 python3 scripts/make_charts.py
+python3 scripts/make_quantmark_charts.py
 ```
