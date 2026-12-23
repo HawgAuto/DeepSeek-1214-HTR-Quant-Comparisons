@@ -470,7 +470,7 @@ def chart_08_per_domain_heatmap(models):
                  fontsize=14.0, fontweight="bold", y=0.97)
     fig.text(
         0.5, 0.928,
-        "IMPORTANT: * HTR-W1.1 values are top-20 intersection-tail KL lower bounds (<= exact full-vocab KL); "
+        "All 45 models (including HTR-W1.1 1.55, 1.65, 3.125) are exact full-vocab fp64 KL; "
         "community receipts are exact full-vocab fp64 KL. Top-1 % shown in row labels is exact apples-to-apples.",
         ha="center", va="center", fontsize=8.4, color="#B45309", fontweight="bold",
     )

@@ -1,0 +1,8 @@
+{
+  "n_rows": 70,
+  "scored_tokens": 71874,
+  "top1_agreement_vs_quantmark_pack": 0.9484931964270807,
+  "mean_abs_top1_logprob_diff": 0.05780299079828909,
+  "max_abs_top1_logprob_diff": 20.291464898329753,
+  "elapsed_s": 1457.7816498703323
+}

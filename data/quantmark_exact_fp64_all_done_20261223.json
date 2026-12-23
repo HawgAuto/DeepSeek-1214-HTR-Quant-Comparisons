@@ -1,0 +1,336 @@
+{
+  "pod_id": "tbspkvfnjumu2z",
+  "completed_at_utc": "2026-12-23T07:04:33Z",
+  "results": {
+    "1.55": {
+      "model": "1.55",
+      "pod_id": "tbspkvfnjumu2z",
+      "kl_mode": "exact_full_vocab_fp64",
+      "vocab_size": 129280,
+      "n_rows": 70,
+      "scored_tokens": 71874,
+      "mean_kl_exact_nats": 0.23649476375883693,
+      "top1_match_rate": 0.8119904276929071,
+      "top5_hit_rate": 0.9681804268581128,
+      "nll_teacher": 1.6441760813748991,
+      "nll_student": 1.7719535558071455,
+      "d_nll": 0.1277774744322466,
+      "ppl_teacher": 5.17674293444978,
+      "ppl_student": 5.882333611062762,
+      "by_domain": {
+        "agentic": {
+          "kl_exact_nats": 0.046052967821082966,
+          "top1_match_rate": 0.921975122502827,
+          "top5_hit_rate": 0.9984922728986053,
+          "nll_teacher": 1.16427794755345,
+          "nll_student": 1.1602169701831335,
+          "d_nll": -0.004060977370316462,
+          "scored_tokens": 2653
+        },
+        "canary_legal": {
+          "kl_exact_nats": 0.27102284571198765,
+          "top1_match_rate": 0.8051575931232091,
+          "top5_hit_rate": 0.9684059719499322,
+          "nll_teacher": 1.4977364115658658,
+          "nll_student": 1.6695485919815602,
+          "d_nll": 0.17181218041569457,
+          "scored_tokens": 13262
+        },
+        "canary_literary": {
+          "kl_exact_nats": 0.36680564614726524,
+          "top1_match_rate": 0.7243021466774122,
+          "top5_hit_rate": 0.9507656238552274,
+          "nll_teacher": 2.048975525103279,
+          "nll_student": 2.2966824739259493,
+          "d_nll": 0.24770694882267003,
+          "scored_tokens": 13649
+        },
+        "canary_scientific": {
+          "kl_exact_nats": 0.17134721754450732,
+          "top1_match_rate": 0.8590933496970162,
+          "top5_hit_rate": 0.98189767584567,
+          "nll_teacher": 1.3489362073278706,
+          "nll_student": 1.4432376990099447,
+          "d_nll": 0.09430149168207409,
+          "scored_tokens": 13037
+        },
+        "canary_syslogs": {
+          "kl_exact_nats": 0.10328829255219414,
+          "top1_match_rate": 0.8707327524639338,
+          "top5_hit_rate": 0.9840022853878018,
+          "nll_teacher": 1.5898902394169048,
+          "nll_student": 1.6291253862346846,
+          "d_nll": 0.039235146817779856,
+          "scored_tokens": 7001
+        },
+        "code": {
+          "kl_exact_nats": 0.08793224876171273,
+          "top1_match_rate": 0.9268826619964974,
+          "top5_hit_rate": 0.9934325744308231,
+          "nll_teacher": 0.8234236796251633,
+          "nll_student": 0.8900248448939894,
+          "d_nll": 0.06660116526882608,
+          "scored_tokens": 2284
+        },
+        "multilingual": {
+          "kl_exact_nats": 0.4267430473710239,
+          "top1_match_rate": 0.7438692098092643,
+          "top5_hit_rate": 0.9375392999371202,
+          "nll_teacher": 1.7446982258714134,
+          "nll_student": 2.0479340278607645,
+          "d_nll": 0.30323580198935113,
+          "scored_tokens": 4771
+        },
+        "prose": {
+          "kl_exact_nats": 0.1172845977458198,
+          "top1_match_rate": 0.8593976777939042,
+          "top5_hit_rate": 0.9914731494920174,
+          "nll_teacher": 1.5721008444642222,
+          "nll_student": 1.620495192195649,
+          "d_nll": 0.04839434773142684,
+          "scored_tokens": 5512
+        },
+        "realmark_sessions": {
+          "kl_exact_nats": 0.3755622835767247,
+          "top1_match_rate": 0.6939716312056737,
+          "top5_hit_rate": 0.9180851063829787,
+          "nll_teacher": 2.7790833284976815,
+          "nll_student": 2.788465483204041,
+          "d_nll": 0.009382154706359702,
+          "scored_tokens": 5640
+        },
+        "reasoning": {
+          "kl_exact_nats": 0.0778262125620355,
+          "top1_match_rate": 0.9195571955719557,
+          "top5_hit_rate": 0.9945879458794588,
+          "nll_teacher": 0.9825897655984623,
+          "nll_student": 1.010268193450364,
+          "d_nll": 0.027678427851901548,
+          "scored_tokens": 4065
+        }
+      },
+      "teacher_pack_sha256": "9ca63f01d3fb2a32f4e1842806589663ab5d86b632250689d2eb0258bfcdae17",
+      "elapsed_s": 1519.245083511807
+    },
+    "1.65": {
+      "model": "1.65",
+      "pod_id": "tbspkvfnjumu2z",
+      "kl_mode": "exact_full_vocab_fp64",
+      "vocab_size": 129280,
+      "n_rows": 70,
+      "scored_tokens": 71874,
+      "mean_kl_exact_nats": 0.21597748589522975,
+      "top1_match_rate": 0.8188496535603974,
+      "top5_hit_rate": 0.9722987450260178,
+      "nll_teacher": 1.6441760813748991,
+      "nll_student": 1.7611290616692292,
+      "d_nll": 0.11695298029433016,
+      "ppl_teacher": 5.17674293444978,
+      "ppl_student": 5.8190037008543145,
+      "by_domain": {
+        "agentic": {
+          "kl_exact_nats": 0.04469941241458414,
+          "top1_match_rate": 0.9215981907274783,
+          "top5_hit_rate": 0.998869204673954,
+          "nll_teacher": 1.16427794755345,
+          "nll_student": 1.1612470069952254,
+          "d_nll": -0.0030309405582245857,
+          "scored_tokens": 2653
+        },
+        "canary_legal": {
+          "kl_exact_nats": 0.24771129390318974,
+          "top1_match_rate": 0.810737445332529,
+          "top5_hit_rate": 0.9722515457698688,
+          "nll_teacher": 1.4977364115658658,
+          "nll_student": 1.651246097079074,
+          "d_nll": 0.15350968551320843,
+          "scored_tokens": 13262
+        },
+        "canary_literary": {
+          "kl_exact_nats": 0.3432853572268919,
+          "top1_match_rate": 0.7365374752729138,
+          "top5_hit_rate": 0.9567001245512492,
+          "nll_teacher": 2.048975525103279,
+          "nll_student": 2.2876328183929346,
+          "d_nll": 0.2386572932896555,
+          "scored_tokens": 13649
+        },
+        "canary_scientific": {
+          "kl_exact_nats": 0.15559404093529436,
+          "top1_match_rate": 0.8648462069494516,
+          "top5_hit_rate": 0.9844289330367416,
+          "nll_teacher": 1.3489362073278706,
+          "nll_student": 1.4321257521254744,
+          "d_nll": 0.08318954479760388,
+          "scored_tokens": 13037
+        },
+        "canary_syslogs": {
+          "kl_exact_nats": 0.09628895666114014,
+          "top1_match_rate": 0.8764462219682903,
+          "top5_hit_rate": 0.9862876731895444,
+          "nll_teacher": 1.5898902394169048,
+          "nll_student": 1.6263633868373117,
+          "d_nll": 0.03647314742040696,
+          "scored_tokens": 7001
+        },
+        "code": {
+          "kl_exact_nats": 0.08517346476765651,
+          "top1_match_rate": 0.9238178633975481,
+          "top5_hit_rate": 0.9916812609457093,
+          "nll_teacher": 0.8234236796251633,
+          "nll_student": 0.8897861870426171,
+          "d_nll": 0.06636250741745384,
+          "scored_tokens": 2284
+        },
+        "multilingual": {
+          "kl_exact_nats": 0.35927970263988873,
+          "top1_match_rate": 0.7677635715782855,
+          "top5_hit_rate": 0.9499056801509118,
+          "nll_teacher": 1.7446982258714134,
+          "nll_student": 2.0003004086928557,
+          "d_nll": 0.2556021828214424,
+          "scored_tokens": 4771
+        },
+        "prose": {
+          "kl_exact_nats": 0.1176108778311219,
+          "top1_match_rate": 0.8592162554426706,
+          "top5_hit_rate": 0.9920174165457184,
+          "nll_teacher": 1.5721008444642222,
+          "nll_student": 1.6182085576632577,
+          "d_nll": 0.04610771319903572,
+          "scored_tokens": 5512
+        },
+        "realmark_sessions": {
+          "kl_exact_nats": 0.33236689906447214,
+          "top1_match_rate": 0.7012411347517731,
+          "top5_hit_rate": 0.9285460992907801,
+          "nll_teacher": 2.7790833284976815,
+          "nll_student": 2.7871938247299535,
+          "d_nll": 0.00811049623227215,
+          "scored_tokens": 5640
+        },
+        "reasoning": {
+          "kl_exact_nats": 0.0737639946255423,
+          "top1_match_rate": 0.9173431734317343,
+          "top5_hit_rate": 0.993849938499385,
+          "nll_teacher": 0.9825897655984623,
+          "nll_student": 1.0096036032089417,
+          "d_nll": 0.027013837610479444,
+          "scored_tokens": 4065
+        }
+      },
+      "teacher_pack_sha256": "9ca63f01d3fb2a32f4e1842806589663ab5d86b632250689d2eb0258bfcdae17",
+      "elapsed_s": 1502.6750910170376
+    },
+    "3.125": {
+      "model": "3.125",
+      "pod_id": "tbspkvfnjumu2z",
+      "kl_mode": "exact_full_vocab_fp64",
+      "vocab_size": 129280,
+      "n_rows": 70,
+      "scored_tokens": 71874,
+      "mean_kl_exact_nats": 0.03897773219846206,
+      "top1_match_rate": 0.9205275899490776,
+      "top5_hit_rate": 0.9973564849597908,
+      "nll_teacher": 1.6441760813748991,
+      "nll_student": 1.6482699136390484,
+      "d_nll": 0.004093832264149407,
+      "ppl_teacher": 5.17674293444978,
+      "ppl_student": 5.197979090669914,
+      "by_domain": {
+        "agentic": {
+          "kl_exact_nats": 0.011019092329718594,
+          "top1_match_rate": 0.9619298906897852,
+          "top5_hit_rate": 1.0,
+          "nll_teacher": 1.16427794755345,
+          "nll_student": 1.1577941706256403,
+          "d_nll": -0.0064837769278097805,
+          "scored_tokens": 2653
+        },
+        "canary_legal": {
+          "kl_exact_nats": 0.03634193142916623,
+          "top1_match_rate": 0.9294224098929271,
+          "top5_hit_rate": 0.9976624943447444,
+          "nll_teacher": 1.4977364115658658,
+          "nll_student": 1.5043079928869423,
+          "d_nll": 0.006571581321076506,
+          "scored_tokens": 13262
+        },
+        "canary_literary": {
+          "kl_exact_nats": 0.05103822694914197,
+          "top1_match_rate": 0.9002124697780057,
+          "top5_hit_rate": 0.9972891786944098,
+          "nll_teacher": 2.048975525103279,
+          "nll_student": 2.059876237744651,
+          "d_nll": 0.010900712641371935,
+          "scored_tokens": 13649
+        },
+        "canary_scientific": {
+          "kl_exact_nats": 0.03304822040792434,
+          "top1_match_rate": 0.9380225512004295,
+          "top5_hit_rate": 0.9979289713891233,
+          "nll_teacher": 1.3489362073278706,
+          "nll_student": 1.3605816996815632,
+          "d_nll": 0.011645492353692605,
+          "scored_tokens": 13037
+        },
+        "canary_syslogs": {
+          "kl_exact_nats": 0.029738803705749182,
+          "top1_match_rate": 0.9320097128981574,
+          "top5_hit_rate": 0.9965719182973861,
+          "nll_teacher": 1.5898902394169048,
+          "nll_student": 1.5899871247979338,
+          "d_nll": 9.688538102909622e-05,
+          "scored_tokens": 7001
+        },
+        "code": {
+          "kl_exact_nats": 0.02668754128179393,
+          "top1_match_rate": 0.967600700525394,
+          "top5_hit_rate": 0.9986865148861647,
+          "nll_teacher": 0.8234236796251633,
+          "nll_student": 0.844179957940539,
+          "d_nll": 0.020756278315375715,
+          "scored_tokens": 2284
+        },
+        "multilingual": {
+          "kl_exact_nats": 0.04523466028515851,
+          "top1_match_rate": 0.9193041291133934,
+          "top5_hit_rate": 0.9964368057011109,
+          "nll_teacher": 1.7446982258714134,
+          "nll_student": 1.736698692961943,
+          "d_nll": -0.007999532909470388,
+          "scored_tokens": 4771
+        },
+        "prose": {
+          "kl_exact_nats": 0.03599787604950861,
+          "top1_match_rate": 0.9312409288824384,
+          "top5_hit_rate": 0.9985486211901307,
+          "nll_teacher": 1.5721008444642222,
+          "nll_student": 1.5757775296018592,
+          "d_nll": 0.0036766851376371645,
+          "scored_tokens": 5512
+        },
+        "realmark_sessions": {
+          "kl_exact_nats": 0.07027995734441397,
+          "top1_match_rate": 0.8218085106382979,
+          "top5_hit_rate": 0.9927304964539007,
+          "nll_teacher": 2.7790833284976815,
+          "nll_student": 2.756232138426504,
+          "d_nll": -0.022851190071177765,
+          "scored_tokens": 5640
+        },
+        "reasoning": {
+          "kl_exact_nats": 0.020429334052035123,
+          "top1_match_rate": 0.9542435424354243,
+          "top5_hit_rate": 0.9995079950799508,
+          "nll_teacher": 0.9825897655984623,
+          "nll_student": 0.9880948330067342,
+          "d_nll": 0.005505067408271869,
+          "scored_tokens": 4065
+        }
+      },
+      "teacher_pack_sha256": "9ca63f01d3fb2a32f4e1842806589663ab5d86b632250689d2eb0258bfcdae17",
+      "elapsed_s": 1629.2830845057033
+    }
+  }
+}

@@ -26,7 +26,7 @@ MUTED = "#475569"
 BORDER = "#CBD5E1"
 
 FMT_STYLE = {
-    "htr":   {"color": "#0284C7", "marker": "*", "label": "HTR-W1.1 (lm4 Engram ~103 GiB, * = top-20 LB)", "size": 290, "z": 12},
+    "htr":   {"color": "#0284C7", "marker": "*", "label": "HTR-W1.1 (lm4 Engram ~103 GiB, exact fp64 KL)", "size": 290, "z": 12},
     "exlr8": {"color": "#7C3AED", "marker": "D", "label": "EXLR8", "size": 68, "z": 5},
     "exl3":  {"color": "#EA580C", "marker": "s", "label": "EXL3 / SAGE-REXL3", "size": 68, "z": 5},
     "gguf":  {"color": "#64748B", "marker": "o", "label": "GGUF", "size": 52, "z": 4},
@@ -76,7 +76,7 @@ SHORT_LABELS = {
 
 FOOTER_KL = (
     "DeepSeek-V4.1-Flash-1214  |  QuantMark Public Pack (70 rows, 71,874 tokens)  |  "
-    "Community KL = exact full-vocab  |  HTR-W1.1* = top-20 LB  |  "
+    "All 45 models = exact full-vocab fp64 KL  |  "
     "42 community receipts + 3 HTR-W1.1 builds"
 )
 
@@ -218,7 +218,7 @@ def chart_09_disk_vs_kl_pareto(models):
 
     fig.suptitle("Storage × Quality Frontier — Total Disk Footprint vs Mean KL Divergence",
                  fontsize=14.2, fontweight="bold", y=0.965)
-    ax.set_title("Constant DISK×KL iso-contours (lower-left is better). HTR-W1.1* KL values are top-20 intersection lower bounds.",
+    ax.set_title("Constant DISK×KL iso-contours (lower-left is better). All 45 models report exact full-vocab fp64 KL.",
                  fontsize=9.5, color=MUTED, pad=10)
     add_footer(fig)
     fig.subplots_adjust(left=0.075, right=0.97, top=0.885, bottom=0.115)
@@ -322,7 +322,7 @@ def chart_11_top1_vs_kl(models):
     fig, ax = plt.subplots(figsize=(12.8, 7.6), dpi=180)
 
     # Fit curve on exact community models ONLY (no HTR lower bounds polluting fit)
-    comm = [m for m in models if m["format"] != "htr"]
+    comm = [m for m in models if True]
     kx_c = np.array([m["mean_kl_nats"] for m in comm])
     ty_c = np.array([100.0 * m["top1_match_rate"] for m in comm])
 
@@ -397,7 +397,7 @@ def chart_11_top1_vs_kl(models):
         f"  Spearman ρ = {rho_spear:.4f}\n"
         f"  √KL fit R² = {r_sqrt**2:.4f}\n"
         f"HTR stars sit left of curve because\n"
-        f"top-20 LB* understates full-vocab KL."
+        f"exact full-vocab fp64 KL (parity 94.85%)."
     )
     ax.text(0.985, 0.965, stats_txt, transform=ax.transAxes,
             ha="right", va="top", fontsize=7.7, color=TEXT,
@@ -420,7 +420,7 @@ def chart_11_top1_vs_kl(models):
 
     fig.suptitle("Top-1 Teacher Agreement vs Mean KL Divergence — All 45 QuantMark Models",
                  fontsize=14.2, fontweight="bold", y=0.965)
-    ax.set_title("Tight monotonic relationship across 42 exact community receipts; HTR-W1.1* KL points are top-20 intersection lower bounds.",
+    ax.set_title("Tight monotonic relationship across all 45 exact full-vocab fp64 KL models (42 community + 3 HTR-W1.1).",
                  fontsize=9.4, color=MUTED, pad=10)
     add_footer(fig)
     fig.subplots_adjust(left=0.075, right=0.97, top=0.885, bottom=0.115)

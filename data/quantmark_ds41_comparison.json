@@ -3,7 +3,7 @@
   "teacher_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214@1589ebaad349c28fa53ee02584ff0b48c1728522",
   "n_rows": 70,
   "scored_tokens": 71874,
-  "caveat": "top1_match_rate is exact apples-to-apples across all 45 models. KL for QuantMark public receipts is exact full-vocab fp64 KL; KL for HTR-W1.1 builds is the top-20 intersection-tail lower bound (<= exact full-vocab KL).",
+  "caveat": "All 45 models report exact full-vocab fp64 KL and exact Top-1 teacher agreement on the 70-row QuantMark ds41 public teacher pack (71,874 scored tokens, V=129,280). HTR-W1.1 builds (1.55, 1.65, 3.125) were evaluated on RunPod A100-SXM4-80GB (tbspkvfnjumu2z, 2026-12-23) against the official 476 GB DeepSeek-V4.1-Flash-1214 teacher (parity gate top1=0.9485 vs QuantMark pack).",
   "models": [
     {
       "src": "quantmark",
@@ -619,51 +619,65 @@
       "disk_size_gib": 307.562,
       "routed_bpw": 3.125,
       "effective_bpw": null,
-      "top1_match_rate": 0.918357,
-      "kl_mode": "top20_intersection_tail_lower_bound",
-      "mean_kl_nats": 0.030431,
+      "top1_match_rate": 0.920528,
+      "kl_mode": "exact_full_vocab_fp64",
+      "mean_kl_nats": 0.038978,
       "by_domain": {
         "agentic": {
-          "kl_nats": 0.011779876987172786,
+          "kl_nats": 0.011019092329718594,
+          "top1_match_rate": 0.9619298906897852,
           "scored_tokens": 2653
         },
         "canary_legal": {
-          "kl_nats": 0.029875598431076292,
+          "kl_nats": 0.03634193142916623,
+          "top1_match_rate": 0.9294224098929271,
           "scored_tokens": 13262
         },
         "canary_literary": {
-          "kl_nats": 0.03966385078951747,
+          "kl_nats": 0.05103822694914197,
+          "top1_match_rate": 0.9002124697780057,
           "scored_tokens": 13649
         },
         "canary_scientific": {
-          "kl_nats": 0.026607361988410003,
+          "kl_nats": 0.03304822040792434,
+          "top1_match_rate": 0.9380225512004295,
           "scored_tokens": 13037
         },
         "canary_syslogs": {
-          "kl_nats": 0.019326378188017607,
+          "kl_nats": 0.029738803705749182,
+          "top1_match_rate": 0.9320097128981574,
           "scored_tokens": 7001
         },
         "code": {
-          "kl_nats": 0.02393844382591914,
+          "kl_nats": 0.02668754128179393,
+          "top1_match_rate": 0.967600700525394,
           "scored_tokens": 2284
         },
         "multilingual": {
-          "kl_nats": 0.031544528967383266,
+          "kl_nats": 0.04523466028515851,
+          "top1_match_rate": 0.9193041291133934,
           "scored_tokens": 4771
         },
         "prose": {
-          "kl_nats": 0.026272403844112495,
+          "kl_nats": 0.03599787604950861,
+          "top1_match_rate": 0.9312409288824384,
           "scored_tokens": 5512
         },
         "realmark_sessions": {
-          "kl_nats": 0.055766636795854065,
+          "kl_nats": 0.07027995734441397,
+          "top1_match_rate": 0.8218085106382979,
           "scored_tokens": 5640
         },
         "reasoning": {
-          "kl_nats": 0.017634254005071723,
+          "kl_nats": 0.020429334052035123,
+          "top1_match_rate": 0.9542435424354243,
           "scored_tokens": 4065
         }
-      }
+      },
+      "top5_hit_rate": 0.997356,
+      "d_nll": 0.004094,
+      "ppl_student": 5.197979,
+      "ppl_teacher": 5.176743
     },
     {
       "src": "quantmark",
@@ -1994,51 +2008,65 @@
       "disk_size_gib": 213.908,
       "routed_bpw": 1.645,
       "effective_bpw": null,
-      "top1_match_rate": 0.818224,
-      "kl_mode": "top20_intersection_tail_lower_bound",
-      "mean_kl_nats": 0.156839,
+      "top1_match_rate": 0.81885,
+      "kl_mode": "exact_full_vocab_fp64",
+      "mean_kl_nats": 0.215977,
       "by_domain": {
         "agentic": {
-          "kl_nats": 0.042840548472222115,
+          "kl_nats": 0.04469941241458414,
+          "top1_match_rate": 0.9215981907274783,
           "scored_tokens": 2653
         },
         "canary_legal": {
-          "kl_nats": 0.19248925809901615,
+          "kl_nats": 0.24771129390318974,
+          "top1_match_rate": 0.810737445332529,
           "scored_tokens": 13262
         },
         "canary_literary": {
-          "kl_nats": 0.24084828144787276,
+          "kl_nats": 0.3432853572268919,
+          "top1_match_rate": 0.7365374752729138,
           "scored_tokens": 13649
         },
         "canary_scientific": {
-          "kl_nats": 0.11710085095568883,
+          "kl_nats": 0.15559404093529436,
+          "top1_match_rate": 0.8648462069494516,
           "scored_tokens": 13037
         },
         "canary_syslogs": {
-          "kl_nats": 0.06507245754398162,
+          "kl_nats": 0.09628895666114014,
+          "top1_match_rate": 0.8764462219682903,
           "scored_tokens": 7001
         },
         "code": {
-          "kl_nats": 0.07023840029336136,
+          "kl_nats": 0.08517346476765651,
+          "top1_match_rate": 0.9238178633975481,
           "scored_tokens": 2284
         },
         "multilingual": {
-          "kl_nats": 0.2638163412533621,
+          "kl_nats": 0.35927970263988873,
+          "top1_match_rate": 0.7677635715782855,
           "scored_tokens": 4771
         },
         "prose": {
-          "kl_nats": 0.0871561575309797,
+          "kl_nats": 0.1176108778311219,
+          "top1_match_rate": 0.8592162554426706,
           "scored_tokens": 5512
         },
         "realmark_sessions": {
-          "kl_nats": 0.21142099338550913,
+          "kl_nats": 0.33236689906447214,
+          "top1_match_rate": 0.7012411347517731,
           "scored_tokens": 5640
         },
         "reasoning": {
-          "kl_nats": 0.06019945432873401,
+          "kl_nats": 0.0737639946255423,
+          "top1_match_rate": 0.9173431734317343,
           "scored_tokens": 4065
         }
-      }
+      },
+      "top5_hit_rate": 0.972299,
+      "d_nll": 0.116953,
+      "ppl_student": 5.819004,
+      "ppl_teacher": 5.176743
     },
     {
       "src": "quantmark",
@@ -2159,51 +2187,65 @@
       "disk_size_gib": 208.007,
       "routed_bpw": 1.552,
       "effective_bpw": null,
-      "top1_match_rate": 0.811114,
-      "kl_mode": "top20_intersection_tail_lower_bound",
-      "mean_kl_nats": 0.170381,
+      "top1_match_rate": 0.81199,
+      "kl_mode": "exact_full_vocab_fp64",
+      "mean_kl_nats": 0.236495,
       "by_domain": {
         "agentic": {
-          "kl_nats": 0.044097868825056716,
+          "kl_nats": 0.046052967821082966,
+          "top1_match_rate": 0.921975122502827,
           "scored_tokens": 2653
         },
         "canary_legal": {
-          "kl_nats": 0.20873464791482588,
+          "kl_nats": 0.27102284571198765,
+          "top1_match_rate": 0.8051575931232091,
           "scored_tokens": 13262
         },
         "canary_literary": {
-          "kl_nats": 0.2556602273362074,
+          "kl_nats": 0.36680564614726524,
+          "top1_match_rate": 0.7243021466774122,
           "scored_tokens": 13649
         },
         "canary_scientific": {
-          "kl_nats": 0.12812159203368337,
+          "kl_nats": 0.17134721754450732,
+          "top1_match_rate": 0.8590933496970162,
           "scored_tokens": 13037
         },
         "canary_syslogs": {
-          "kl_nats": 0.06778945184761362,
+          "kl_nats": 0.10328829255219414,
+          "top1_match_rate": 0.8707327524639338,
           "scored_tokens": 7001
         },
         "code": {
-          "kl_nats": 0.07341994528195726,
+          "kl_nats": 0.08793224876171273,
+          "top1_match_rate": 0.9268826619964974,
           "scored_tokens": 2284
         },
         "multilingual": {
-          "kl_nats": 0.30757491819298777,
+          "kl_nats": 0.4267430473710239,
+          "top1_match_rate": 0.7438692098092643,
           "scored_tokens": 4771
         },
         "prose": {
-          "kl_nats": 0.08879939084787367,
+          "kl_nats": 0.1172845977458198,
+          "top1_match_rate": 0.8593976777939042,
           "scored_tokens": 5512
         },
         "realmark_sessions": {
-          "kl_nats": 0.238683312550433,
+          "kl_nats": 0.3755622835767247,
+          "top1_match_rate": 0.6939716312056737,
           "scored_tokens": 5640
         },
         "reasoning": {
-          "kl_nats": 0.06285687761581252,
+          "kl_nats": 0.0778262125620355,
+          "top1_match_rate": 0.9195571955719557,
           "scored_tokens": 4065
         }
-      }
+      },
+      "top5_hit_rate": 0.96818,
+      "d_nll": 0.127777,
+      "ppl_student": 5.882334,
+      "ppl_teacher": 5.176743
     },
     {
       "src": "quantmark",
