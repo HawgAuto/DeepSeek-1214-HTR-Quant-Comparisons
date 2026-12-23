@@ -44,6 +44,122 @@ Evaluated on the [`kindlingai/quantmark`](https://github.com/kindlingai/quantmar
 #### 4. Per-Domain KL Heatmap (10 Domains, Tier-Matched Neighbors)
 ![QuantMark Per-Domain Comparison Heatmap](charts/08_quantmark_per_domain_comparison.png)
 
+#### 5. Size vs KL Divergence Pareto Frontier (`DISK_GiB` vs `KL*`)
+![QuantMark Disk Size vs KL Pareto Frontier](charts/09_quantmark_disk_vs_kl_pareto.png)
+
+#### 6. Size × KL* Efficiency Ranking (All 45 Models)
+![QuantMark Size x KL Efficiency Ranking](charts/10_quantmark_size_x_kl_ranking.png)
+
+### Size × KL* Efficiency Tables (Lower is Better)
+
+> `*` = HTR-W1.1 `KL` is the top-20 intersection-tail lower bound (`<=` exact full-vocab `fp64` KL). Exact full-vocab RunPod rerun is in progress / pending.
+
+<details>
+<summary><strong>Full 45-Model Table — Ranked by DISK_GiB × KL*</strong> (HTR-W1.1 3.125: <strong>#6 / 45</strong>, 1.65: #31, 1.55: #32)</summary>
+
+| Rank | Model | Format | Disk (GiB) | Routed bpw | Top-1 ↑ | KL* ↓ | DISK×KL* ↓ | BPW×KL* ↓ |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | [AtomicChat AD-MXFP4](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `403.3` | `4.250` | `94.63%` | `0.0203` | `8.18` | `0.0862` |
+| 2 | [Xylolabs MXFP4_MOE](https://huggingface.co/Xylolabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `403.2` | `4.250` | `94.63%` | `0.0204` | `8.22` | `0.0866` |
+| 3 | [mxxm-t MXFP4](https://huggingface.co/mxxm-t/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `375.8` | `4.250` | `94.35%` | `0.0228` | `8.56` | `0.0968` |
+| 4 | [Unsloth UD-Q4_K_XL](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `472.0` | `4.250` | `94.63%` | `0.0192` | `9.06` | `0.0816` |
+| 5 | [mxxm-t MXFP4-E8](https://huggingface.co/mxxm-t/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `473.1` | `4.250` | `94.63%` | `0.0198` | `9.35` | `0.0840` |
+| 6 | [**HTR-W1.1 3.125 (lm4 Engram)**](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-3.125BPW) | `htr` | `307.6` | `3.125` | `91.84%` | `0.0304*` | `9.36*` | `0.0951*` |
+| 7 | [DeepSeek-V4.1-Flash EXLR8 (k4)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `451.4` | `4.000` | `93.85%` | `0.0245` | `11.05` | `0.0979` |
+| 8 | [Unsloth UD-Q3_K_XL](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `457.5` | `3.997` | `93.75%` | `0.0246` | `11.26` | `0.0984` |
+| 9 | [Unsloth UD-IQ3_S](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `394.5` | `3.729` | `93.14%` | `0.0296` | `11.70` | `0.1105` |
+| 10 | [AtomicChat AD-Q3_K](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `349.5` | `3.763` | `92.78%` | `0.0347` | `12.13` | `0.1306` |
+| 11 | [DeepSeek-V4.1-Flash EXLR8 (k3)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `388.2` | `3.000` | `92.31%` | `0.0386` | `15.00` | `0.1159` |
+| 12 | [DeepSeek-V4.1-Flash EXLR8 (2.93 bpw)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `383.4` | `2.925` | `91.88%` | `0.0417` | `15.98` | `0.1219` |
+| 13 | [DeepSeek-V4.1-Flash EXLR8 (2.85 bpw)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `378.4` | `2.846` | `91.54%` | `0.0441` | `16.68` | `0.1255` |
+| 14 | [SAGE REXL3 2.84bpw (2x Spark)](https://huggingface.co/vcruz305/DSV4.1-Flash-1214-SAGE-REXL3-2.84bpw) | `exl3` | `383.1` | `2.840` | `91.46%` | `0.0470` | `18.01` | `0.1335` |
+| 15 | [OpenferenceLabs Q4_K_M](https://huggingface.co/OpenferenceLabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `414.3` | `4.844` | `91.64%` | `0.0445` | `18.42` | `0.2154` |
+| 16 | [magnitudedev IQ3_XXS](https://huggingface.co/magnitudedev/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `303.5` | `3.062` | `90.21%` | `0.0621` | `18.85` | `0.1902` |
+| 17 | [Mia-AiLab EXL3 v3 (2.92bpw)](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw) | `exl3` | `387.1` | `2.900` | `90.92%` | `0.0516` | `19.96` | `0.1495` |
+| 18 | [DeepSeek-V4.1-Flash EXLR8 (2.55 bpw)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `359.4` | `2.546` | `90.34%` | `0.0563` | `20.24` | `0.1434` |
+| 19 | [DeepSeek-V4.1-Flash EXLR8 (k2p5)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `356.5` | `2.500` | `90.62%` | `0.0569` | `20.29` | `0.1423` |
+| 20 | [Unsloth UD-Q2_K_XL](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `311.8` | `2.813` | `89.63%` | `0.0677` | `21.12` | `0.1906` |
+| 21 | [micachi EXL3 2.8bpw](https://huggingface.co/micachi/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw) | `exl3` | `378.6` | `2.772` | `90.51%` | `0.0565` | `21.39` | `0.1566` |
+| 22 | [AtomicChat AD-Q2_K](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `303.3` | `3.031` | `88.86%` | `0.0797` | `24.18` | `0.2417` |
+| 23 | [AtomicChat AD-IQ2_XS](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `286.2` | `2.763` | `88.15%` | `0.0913` | `26.14` | `0.2523` |
+| 24 | [Mia-AiLab EXL3 2xRTX-PRO-6000 (2.53bpw)](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-2xRTX-PRO-6000) | `exl3` | `360.1` | `2.500` | `89.21%` | `0.0738` | `26.57` | `0.1845` |
+| 25 | [Unsloth UD-IQ2_XXS](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `279.8` | `2.309` | `87.08%` | `0.1057` | `29.58` | `0.2441` |
+| 26 | [AtomicChat GSQ-RCO IQ2_XS](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `272.1` | `2.579` | `86.90%` | `0.1100` | `29.94` | `0.2838` |
+| 27 | [AtomicChat GSQ-RCO Q2_K-Fast](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `282.8` | `2.749` | `86.88%` | `0.1063` | `30.06` | `0.2922` |
+| 28 | [Project Maya-M](https://huggingface.co/peasantsmith/DeepSeek-V4.1-Flash-1214-Maya-GGUF) | `gguf` | `310.4` | `2.396` | `87.35%` | `0.1023` | `31.75` | `0.2451` |
+| 29 | [DeepSeek-V4.1-Flash EXLR8 (k2)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `324.9` | `2.000` | `87.37%` | `0.0982` | `31.89` | `0.1963` |
+| 30 | [Xylolabs 256GB](https://huggingface.co/Xylolabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `208.3` | `2.206` | `84.71%` | `0.1569` | `32.67` | `0.3460` |
+| 31 | [**HTR-W1.1 1.65 (lm4 Engram)**](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.65BPW) | `htr` | `213.9` | `1.645` | `81.82%` | `0.1568*` | `33.55*` | `0.2580*` |
+| 32 | [**HTR-W1.1 1.55 (lm4 Engram)**](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.55BPW) | `htr` | `208.0` | `1.552` | `81.11%` | `0.1704*` | `35.44*` | `0.2644*` |
+| 33 | [Unsloth UD-IQ1_M](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `233.2` | `1.946` | `84.41%` | `0.1579` | `36.83` | `0.3073` |
+| 34 | [magnitudedev IQ2_XXS](https://huggingface.co/magnitudedev/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `231.7` | `1.938` | `84.00%` | `0.1731` | `40.11` | `0.3354` |
+| 35 | [OpenferenceLabs Q3_K_M](https://huggingface.co/OpenferenceLabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `323.6` | `3.808` | `85.88%` | `0.1250` | `40.44` | `0.4760` |
+| 36 | [Project Maya-S](https://huggingface.co/peasantsmith/DeepSeek-V4.1-Flash-1214-Maya-GGUF) | `gguf` | `289.3` | `2.062` | `84.74%` | `0.1459` | `42.20` | `0.3009` |
+| 37 | [AtomicChat AD-IQ1_M](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `243.5` | `2.087` | `82.77%` | `0.2004` | `48.81` | `0.4183` |
+| 38 | [AtomicChat GSQ-RCO IQ2_XXS](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `231.9` | `1.944` | `82.04%` | `0.2121` | `49.18` | `0.4122` |
+| 39 | [Unsloth UD-IQ1_S](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `217.0` | `1.696` | `81.50%` | `0.2276` | `49.38` | `0.3860` |
+| 40 | [kaitchup dondon IQ1_S](https://huggingface.co/kaitchup/DeepSeek-V4.1-Flash-1214-dondon-GGUF) | `gguf` | `215.9` | `1.650` | `80.23%` | `0.2686` | `57.98` | `0.4431` |
+| 41 | [AtomicChat GSQ-RCO IQ1_M](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `215.6` | `1.686` | `79.41%` | `0.2806` | `60.50` | `0.4731` |
+| 42 | [SAGE REXL3 1.55bpw (1x Spark)](https://huggingface.co/vcruz305/DSV4.1-Flash-1214-SAGE-REXL3-1.55bpw) | `exl3` | `298.3` | `1.544` | `81.74%` | `0.2225` | `66.35` | `0.3434` |
+| 43 | [Project Maya-XS](https://huggingface.co/peasantsmith/DeepSeek-V4.1-Flash-1214-Maya-GGUF) | `gguf` | `259.0` | `1.613` | `79.44%` | `0.2740` | `70.98` | `0.4419` |
+| 44 | [Mia-AiLab EXL3 One-DGX-Spark (1.55bpw)](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark) | `exl3` | `297.3` | `1.550` | `79.16%` | `0.2879` | `85.61` | `0.4463` |
+| 45 | [OpenferenceLabs Q2_K](https://huggingface.co/OpenferenceLabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `246.5` | `2.896` | `70.76%` | `0.5671` | `139.78` | `1.6421` |
+
+</details>
+
+<details>
+<summary><strong>Full 45-Model Table — Ranked by RTD_BPW × KL*</strong> (HTR-W1.1 3.125: <strong>#5 / 45</strong>, 1.65: #28, 1.55: #29)</summary>
+
+| Rank | Model | Format | Disk (GiB) | Routed bpw | Top-1 ↑ | KL* ↓ | DISK×KL* ↓ | BPW×KL* ↓ |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | [Unsloth UD-Q4_K_XL](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `472.0` | `4.250` | `94.63%` | `0.0192` | `9.06` | `0.0816` |
+| 2 | [mxxm-t MXFP4-E8](https://huggingface.co/mxxm-t/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `473.1` | `4.250` | `94.63%` | `0.0198` | `9.35` | `0.0840` |
+| 3 | [AtomicChat AD-MXFP4](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `403.3` | `4.250` | `94.63%` | `0.0203` | `8.18` | `0.0862` |
+| 4 | [Xylolabs MXFP4_MOE](https://huggingface.co/Xylolabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `403.2` | `4.250` | `94.63%` | `0.0204` | `8.22` | `0.0866` |
+| 5 | [**HTR-W1.1 3.125 (lm4 Engram)**](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-3.125BPW) | `htr` | `307.6` | `3.125` | `91.84%` | `0.0304*` | `9.36*` | `0.0951*` |
+| 6 | [mxxm-t MXFP4](https://huggingface.co/mxxm-t/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `375.8` | `4.250` | `94.35%` | `0.0228` | `8.56` | `0.0968` |
+| 7 | [DeepSeek-V4.1-Flash EXLR8 (k4)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `451.4` | `4.000` | `93.85%` | `0.0245` | `11.05` | `0.0979` |
+| 8 | [Unsloth UD-Q3_K_XL](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `457.5` | `3.997` | `93.75%` | `0.0246` | `11.26` | `0.0984` |
+| 9 | [Unsloth UD-IQ3_S](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `394.5` | `3.729` | `93.14%` | `0.0296` | `11.70` | `0.1105` |
+| 10 | [DeepSeek-V4.1-Flash EXLR8 (k3)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `388.2` | `3.000` | `92.31%` | `0.0386` | `15.00` | `0.1159` |
+| 11 | [DeepSeek-V4.1-Flash EXLR8 (2.93 bpw)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `383.4` | `2.925` | `91.88%` | `0.0417` | `15.98` | `0.1219` |
+| 12 | [DeepSeek-V4.1-Flash EXLR8 (2.85 bpw)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `378.4` | `2.846` | `91.54%` | `0.0441` | `16.68` | `0.1255` |
+| 13 | [AtomicChat AD-Q3_K](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `349.5` | `3.763` | `92.78%` | `0.0347` | `12.13` | `0.1306` |
+| 14 | [SAGE REXL3 2.84bpw (2x Spark)](https://huggingface.co/vcruz305/DSV4.1-Flash-1214-SAGE-REXL3-2.84bpw) | `exl3` | `383.1` | `2.840` | `91.46%` | `0.0470` | `18.01` | `0.1335` |
+| 15 | [DeepSeek-V4.1-Flash EXLR8 (k2p5)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `356.5` | `2.500` | `90.62%` | `0.0569` | `20.29` | `0.1423` |
+| 16 | [DeepSeek-V4.1-Flash EXLR8 (2.55 bpw)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `359.4` | `2.546` | `90.34%` | `0.0563` | `20.24` | `0.1434` |
+| 17 | [Mia-AiLab EXL3 v3 (2.92bpw)](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw) | `exl3` | `387.1` | `2.900` | `90.92%` | `0.0516` | `19.96` | `0.1495` |
+| 18 | [micachi EXL3 2.8bpw](https://huggingface.co/micachi/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw) | `exl3` | `378.6` | `2.772` | `90.51%` | `0.0565` | `21.39` | `0.1566` |
+| 19 | [Mia-AiLab EXL3 2xRTX-PRO-6000 (2.53bpw)](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-2xRTX-PRO-6000) | `exl3` | `360.1` | `2.500` | `89.21%` | `0.0738` | `26.57` | `0.1845` |
+| 20 | [magnitudedev IQ3_XXS](https://huggingface.co/magnitudedev/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `303.5` | `3.062` | `90.21%` | `0.0621` | `18.85` | `0.1902` |
+| 21 | [Unsloth UD-Q2_K_XL](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `311.8` | `2.813` | `89.63%` | `0.0677` | `21.12` | `0.1906` |
+| 22 | [DeepSeek-V4.1-Flash EXLR8 (k2)](https://huggingface.co/kindlingai/deepseek-v4.1-flash-1214-exlr8) | `exlr8` | `324.9` | `2.000` | `87.37%` | `0.0982` | `31.89` | `0.1963` |
+| 23 | [OpenferenceLabs Q4_K_M](https://huggingface.co/OpenferenceLabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `414.3` | `4.844` | `91.64%` | `0.0445` | `18.42` | `0.2154` |
+| 24 | [AtomicChat AD-Q2_K](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `303.3` | `3.031` | `88.86%` | `0.0797` | `24.18` | `0.2417` |
+| 25 | [Unsloth UD-IQ2_XXS](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `279.8` | `2.309` | `87.08%` | `0.1057` | `29.58` | `0.2441` |
+| 26 | [Project Maya-M](https://huggingface.co/peasantsmith/DeepSeek-V4.1-Flash-1214-Maya-GGUF) | `gguf` | `310.4` | `2.396` | `87.35%` | `0.1023` | `31.75` | `0.2451` |
+| 27 | [AtomicChat AD-IQ2_XS](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `286.2` | `2.763` | `88.15%` | `0.0913` | `26.14` | `0.2523` |
+| 28 | [**HTR-W1.1 1.65 (lm4 Engram)**](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.65BPW) | `htr` | `213.9` | `1.645` | `81.82%` | `0.1568*` | `33.55*` | `0.2580*` |
+| 29 | [**HTR-W1.1 1.55 (lm4 Engram)**](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.55BPW) | `htr` | `208.0` | `1.552` | `81.11%` | `0.1704*` | `35.44*` | `0.2644*` |
+| 30 | [AtomicChat GSQ-RCO IQ2_XS](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `272.1` | `2.579` | `86.90%` | `0.1100` | `29.94` | `0.2838` |
+| 31 | [AtomicChat GSQ-RCO Q2_K-Fast](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `282.8` | `2.749` | `86.88%` | `0.1063` | `30.06` | `0.2922` |
+| 32 | [Project Maya-S](https://huggingface.co/peasantsmith/DeepSeek-V4.1-Flash-1214-Maya-GGUF) | `gguf` | `289.3` | `2.062` | `84.74%` | `0.1459` | `42.20` | `0.3009` |
+| 33 | [Unsloth UD-IQ1_M](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `233.2` | `1.946` | `84.41%` | `0.1579` | `36.83` | `0.3073` |
+| 34 | [magnitudedev IQ2_XXS](https://huggingface.co/magnitudedev/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `231.7` | `1.938` | `84.00%` | `0.1731` | `40.11` | `0.3354` |
+| 35 | [SAGE REXL3 1.55bpw (1x Spark)](https://huggingface.co/vcruz305/DSV4.1-Flash-1214-SAGE-REXL3-1.55bpw) | `exl3` | `298.3` | `1.544` | `81.74%` | `0.2225` | `66.35` | `0.3434` |
+| 36 | [Xylolabs 256GB](https://huggingface.co/Xylolabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `208.3` | `2.206` | `84.71%` | `0.1569` | `32.67` | `0.3460` |
+| 37 | [Unsloth UD-IQ1_S](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `217.0` | `1.696` | `81.50%` | `0.2276` | `49.38` | `0.3860` |
+| 38 | [AtomicChat GSQ-RCO IQ2_XXS](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `231.9` | `1.944` | `82.04%` | `0.2121` | `49.18` | `0.4122` |
+| 39 | [AtomicChat AD-IQ1_M](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `243.5` | `2.087` | `82.77%` | `0.2004` | `48.81` | `0.4183` |
+| 40 | [Project Maya-XS](https://huggingface.co/peasantsmith/DeepSeek-V4.1-Flash-1214-Maya-GGUF) | `gguf` | `259.0` | `1.613` | `79.44%` | `0.2740` | `70.98` | `0.4419` |
+| 41 | [kaitchup dondon IQ1_S](https://huggingface.co/kaitchup/DeepSeek-V4.1-Flash-1214-dondon-GGUF) | `gguf` | `215.9` | `1.650` | `80.23%` | `0.2686` | `57.98` | `0.4431` |
+| 42 | [Mia-AiLab EXL3 One-DGX-Spark (1.55bpw)](https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark) | `exl3` | `297.3` | `1.550` | `79.16%` | `0.2879` | `85.61` | `0.4463` |
+| 43 | [AtomicChat GSQ-RCO IQ1_M](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) | `gguf` | `215.6` | `1.686` | `79.41%` | `0.2806` | `60.50` | `0.4731` |
+| 44 | [OpenferenceLabs Q3_K_M](https://huggingface.co/OpenferenceLabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `323.6` | `3.808` | `85.88%` | `0.1250` | `40.44` | `0.4760` |
+| 45 | [OpenferenceLabs Q2_K](https://huggingface.co/OpenferenceLabs/DeepSeek-V4.1-Flash-1214-GGUF) | `gguf` | `246.5` | `2.896` | `70.76%` | `0.5671` | `139.78` | `1.6421` |
+
+</details>
+
 ### Ultra-Low-Bit Tier (`≤ 1.75` Routed bpw — All 8 Models)
 
 | Rank | Model | Format | Disk (GiB) | Routed bpw | Top-1 ↑ |
@@ -216,4 +332,5 @@ Evaluated on the [`kindlingai/quantmark`](https://github.com/kindlingai/quantmar
 python3 -m pip install matplotlib numpy
 python3 scripts/make_charts.py
 python3 scripts/make_quantmark_charts.py
+python3 scripts/make_size_x_kl_charts.py
 ```
