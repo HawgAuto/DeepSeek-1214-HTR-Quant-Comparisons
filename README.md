@@ -20,6 +20,8 @@ Two complementary benchmarks comparing **HTR-W1.1** quantizations (`1.55`, `1.65
 
 Evaluated on the [`kindlingai/quantmark`](https://github.com/kindlingai/quantmark) public **DS41 `fast_core`** pack (`70` rows, `71,874` scored tokens, `V = 129,280`).
 
+> **Merged Upstream in QuantMark (`2026-12-23`):** HTR format support ([`kindlingai/quantmark#18`](https://github.com/kindlingai/quantmark/pull/18)) and all three HTR-W1.1 submissions ([`kindlingai/quantmark#22`](https://github.com/kindlingai/quantmark/pull/22) — [`submissions/ds41/hstolte/`](https://github.com/kindlingai/quantmark/tree/main/submissions/ds41/hstolte)) are merged upstream and match the numbers here identically.
+>
 > **Methodological Note (Exact Full-Vocab `fp64` KL Across All 46 Models):**
 > - All three **HTR-W1.1** builds (`1.55`, `1.65`, `3.125`) were evaluated on RunPod `1x A100-SXM4-80GB` (`tbspkvfnjumu2z`, `2026-12-23`) directly against the official 476 GB `deepseek-ai/DeepSeek-V4.1-Flash-1214` teacher using **exact full-vocabulary `fp64` KL divergence** (`V = 129,280`).
 > - **Teacher Parity Gate vs QuantMark public pack:** **`94.85%`** Top-1 agreement (`mean |Δtop-1 logprob| = 0.0578`).
