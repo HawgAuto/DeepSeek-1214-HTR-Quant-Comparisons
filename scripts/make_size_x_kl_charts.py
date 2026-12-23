@@ -27,6 +27,7 @@ BORDER = "#CBD5E1"
 
 FMT_STYLE = {
     "htr":   {"color": "#0284C7", "marker": "*", "label": "HTR-W1.1 (lm4 Engram ~103 GiB, exact fp64 KL)", "size": 290, "z": 12},
+    "cvq":   {"color": "#DC2626", "marker": "^", "label": "Ciru CVQ v2.3† (vs Native RCS, exact fp64 KL)", "size": 140, "z": 10},
     "exlr8": {"color": "#7C3AED", "marker": "D", "label": "EXLR8", "size": 68, "z": 5},
     "exl3":  {"color": "#EA580C", "marker": "s", "label": "EXL3 / SAGE-REXL3", "size": 68, "z": 5},
     "gguf":  {"color": "#64748B", "marker": "o", "label": "GGUF", "size": 52, "z": 4},
@@ -42,6 +43,7 @@ SHORT_LABELS = {
     "htr-w11-3.125": "HTR-W1.1 3.125",
     "htr-w11-1.65": "HTR-W1.1 1.65",
     "htr-w11-1.55": "HTR-W1.1 1.55",
+    "ciru-cvq-v23-2.58bpw": "Ciru CVQ v2.3†",
     "ds41-unsloth-ud-q2-k-xl": "Unsloth UD-Q2_K_XL",
     "ds41-unsloth-ud-iq1-s": "Unsloth UD-IQ1_S",
     "ds41-unsloth-ud-iq1-m": "Unsloth UD-IQ1_M",
@@ -76,8 +78,8 @@ SHORT_LABELS = {
 
 FOOTER_KL = (
     "DeepSeek-V4.1-Flash-1214  |  QuantMark Public Pack (70 rows, 71,874 tokens)  |  "
-    "All 45 models = exact full-vocab fp64 KL  |  "
-    "42 community receipts + 3 HTR-W1.1 builds"
+    "All 46 models = exact full-vocab fp64 KL  |  "
+    "42 community + 3 HTR-W1.1 + 1 Ciru CVQ v2.3† (vs Native RCS)"
 )
 
 plt.rcParams.update({
@@ -141,7 +143,7 @@ def chart_09_disk_vs_kl_pareto(models):
             label="Pareto frontier (disk vs KL)")
 
     # Plot non-HTR first
-    for fmt in ["gguf", "exl3", "exlr8"]:
+    for fmt in ["gguf", "exl3", "exlr8", "cvq"]:
         st = FMT_STYLE[fmt]
         sub = [p for p in pts if p[2]["format"] == fmt]
         ax.scatter([p[0] for p in sub], [p[1] for p in sub],
@@ -218,7 +220,7 @@ def chart_09_disk_vs_kl_pareto(models):
 
     fig.suptitle("Storage × Quality Frontier — Total Disk Footprint vs Mean KL Divergence",
                  fontsize=14.2, fontweight="bold", y=0.965)
-    ax.set_title("Constant DISK×KL iso-contours (lower-left is better). All 45 models report exact full-vocab fp64 KL.",
+    ax.set_title("Constant DISK×KL iso-contours (lower-left is better). All 46 models report exact full-vocab fp64 KL.",
                  fontsize=9.5, color=MUTED, pad=10)
     add_footer(fig)
     fig.subplots_adjust(left=0.075, right=0.97, top=0.885, bottom=0.115)
@@ -259,7 +261,7 @@ def chart_10_size_x_kl_ranking(models):
     axL.invert_yaxis()
     axL.set_xlim(0, max(m["disk_x_kl"] for m in ms_l) * 1.13)
     axL.set_xlabel("DISK × KL  (GiB × nats)  —  lower is better ←", fontsize=9.8, fontweight="bold", labelpad=6)
-    axL.set_title("A. Total Disk × KL  (all 45 models, incl. Engram)", fontsize=11.0, fontweight="bold", pad=8)
+    axL.set_title("A. Total Disk × KL  (all 46 models, incl. Engram)", fontsize=11.0, fontweight="bold", pad=8)
     axL.grid(axis="x", color=GRID, linewidth=0.7, zorder=0)
     axL.spines["top"].set_visible(False)
     axL.spines["right"].set_visible(False)
@@ -301,6 +303,7 @@ def chart_10_size_x_kl_ranking(models):
         Patch(facecolor=HTR_COLORS["htr-w11-3.125"], edgecolor=TEXT, lw=0.8, label="HTR-W1.1 3.125*"),
         Patch(facecolor=HTR_COLORS["htr-w11-1.65"], edgecolor=TEXT, lw=0.8, label="HTR-W1.1 1.65*"),
         Patch(facecolor=HTR_COLORS["htr-w11-1.55"], edgecolor=TEXT, lw=0.8, label="HTR-W1.1 1.55*"),
+        Patch(facecolor=FMT_STYLE["cvq"]["color"], edgecolor=TEXT, lw=0.7, label="Ciru CVQ v2.3† (vs Native RCS)"),
         Patch(facecolor=FMT_STYLE["exlr8"]["color"], label="EXLR8"),
         Patch(facecolor=FMT_STYLE["exl3"]["color"], label="EXL3 / SAGE-REXL3"),
         Patch(facecolor=FMT_STYLE["gguf"]["color"], label="GGUF"),
@@ -339,7 +342,7 @@ def chart_11_top1_vs_kl(models):
             label=f"Community √KL fit (n={len(comm)}, R²={r_sqrt**2:.3f}, ρ={rho_spear:.3f})")
 
     # Plot non-HTR first
-    for fmt in ["gguf", "exl3", "exlr8"]:
+    for fmt in ["gguf", "exl3", "exlr8", "cvq"]:
         st = FMT_STYLE[fmt]
         sub = [m for m in models if m["format"] == fmt]
         ax.scatter([m["mean_kl_nats"] for m in sub], [100.0 * m["top1_match_rate"] for m in sub],
@@ -418,9 +421,9 @@ def chart_11_top1_vs_kl(models):
     ax.legend(handles=[htr_handle] + handles, loc="lower left", frameon=True,
               facecolor="#FFFFFF", edgecolor=BORDER, fontsize=8.1)
 
-    fig.suptitle("Top-1 Teacher Agreement vs Mean KL Divergence — All 45 QuantMark Models",
+    fig.suptitle("Top-1 Teacher Agreement vs Mean KL Divergence — All 46 QuantMark Models",
                  fontsize=14.2, fontweight="bold", y=0.965)
-    ax.set_title("Tight monotonic relationship across all 45 exact full-vocab fp64 KL models (42 community + 3 HTR-W1.1).",
+    ax.set_title("Tight monotonic relationship across all 46 exact full-vocab fp64 KL models (42 community + 3 HTR-W1.1 + 1 Ciru CVQ v2.3†).",
                  fontsize=9.4, color=MUTED, pad=10)
     add_footer(fig)
     fig.subplots_adjust(left=0.075, right=0.97, top=0.885, bottom=0.115)

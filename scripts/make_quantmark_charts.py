@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 4 publication-grade QuantMark comparison charts (45 DeepSeek-V4.1-Flash-1214 models)."""
+"""Generate 4 publication-grade QuantMark comparison charts (46 DeepSeek-V4.1-Flash-1214 models)."""
 from __future__ import annotations
 
 import json
@@ -26,6 +26,7 @@ BORDER = "#CBD5E1"
 
 FMT_STYLE = {
     "htr":   {"color": "#0284C7", "marker": "*", "label": "HTR-W1.1 (lm4 Engram)", "size": 210, "z": 10},
+    "cvq":   {"color": "#DC2626", "marker": "^", "label": "Ciru CVQ v2.3 (vs Native RCS†)", "size": 125, "z": 9},
     "exlr8": {"color": "#7C3AED", "marker": "D", "label": "EXLR8", "size": 68, "z": 5},
     "exl3":  {"color": "#EA580C", "marker": "s", "label": "EXL3 / SAGE-REXL3", "size": 68, "z": 5},
     "gguf":  {"color": "#64748B", "marker": "o", "label": "GGUF", "size": 52, "z": 4},
@@ -41,6 +42,7 @@ SHORT_LABELS = {
     "htr-w11-3.125": "HTR-W1.1 3.125",
     "htr-w11-1.65": "HTR-W1.1 1.65",
     "htr-w11-1.55": "HTR-W1.1 1.55",
+    "ciru-cvq-v23-2.58bpw": "Ciru CVQ v2.3†",
     "ds41-unsloth-ud-q2-k-xl": "Unsloth UD-Q2_K_XL",
     "ds41-unsloth-ud-iq1-s": "Unsloth UD-IQ1_S",
     "ds41-unsloth-ud-iq1-m": "Unsloth UD-IQ1_M",
@@ -84,8 +86,8 @@ DOMAIN_LABELS = {
 
 FOOTER_TOP1 = (
     "DeepSeek-V4.1-Flash-1214  |  QuantMark Public Pack (70 rows, 71,874 scored tokens)  |  "
-    "Top-1 Match Rate = exact apples-to-apples across all 45 models  |  "
-    "42 community receipts (kindlingai/quantmark) + 3 HTR-W1.1 builds"
+    "42 community receipts + 3 HTR-W1.1 builds + 1 Ciru CVQ v2.3†  |  "
+    "†Ciru CVQ v2.3 scored vs Native FP8+MXFP4 on Ciru RCS (M5 Ultra), exact full-vocab FP64"
 )
 
 plt.rcParams.update({
@@ -174,6 +176,7 @@ def chart_05_leaderboard(models):
         mpatches.Patch(color="#0F766E", label="HTR-W1.1 3.125 (#12 overall)"),
         mpatches.Patch(color="#0284C7", label="HTR-W1.1 1.65 (#37, #1 ≤1.75 bpw)"),
         mpatches.Patch(color="#2563EB", label="HTR-W1.1 1.55 (#40, smallest disk)"),
+        mpatches.Patch(color=FMT_STYLE["cvq"]["color"], alpha=0.88, label="Ciru CVQ v2.3† (vs Native RCS)"),
         mpatches.Patch(color=FMT_STYLE["exlr8"]["color"], alpha=0.78, label="EXLR8"),
         mpatches.Patch(color=FMT_STYLE["exl3"]["color"], alpha=0.78, label="EXL3 / SAGE-REXL3"),
         mpatches.Patch(color=FMT_STYLE["gguf"]["color"], alpha=0.78, label="GGUF"),
@@ -181,7 +184,7 @@ def chart_05_leaderboard(models):
     ax.legend(handles=handles, loc="lower right", frameon=True, facecolor="#FFFFFF",
               edgecolor=BORDER, fontsize=8.0, ncol=2)
 
-    fig.suptitle("QuantMark Full Leaderboard — DeepSeek-V4.1-Flash-1214 (45 Models)",
+    fig.suptitle("QuantMark Full Leaderboard — DeepSeek-V4.1-Flash-1214 (46 Models)",
                  fontsize=14.5, fontweight="bold", y=0.978)
     ax.set_title("Exact Top-1 match rate on the 70-row public teacher pack (71,874 tokens) — sorted best to worst",
                  fontsize=9.8, color=MUTED, pad=10)
@@ -202,7 +205,7 @@ def chart_06_disk_pareto(models):
             linestyle="--", linewidth=1.6, color="#0F172A", alpha=0.45, zorder=2, label="Pareto frontier (disk vs Top-1)")
 
     # Plot non-HTR first
-    for fmt in ["gguf", "exl3", "exlr8"]:
+    for fmt in ["gguf", "exl3", "exlr8", "cvq"]:
         st = FMT_STYLE[fmt]
         sub = [p for p in pts if p[2]["format"] == fmt]
         ax.scatter([p[0] for p in sub], [p[1] for p in sub],
@@ -222,6 +225,7 @@ def chart_06_disk_pareto(models):
         "htr-w11-3.125": (-26, 22, "right", "bottom", True),
         "htr-w11-1.65":  (28, -2, "left", "center", True),
         "htr-w11-1.55":  (18, -38, "left", "top", True),
+        "ciru-cvq-v23-2.58bpw": (-18, -28, "right", "top", True),
         "ds41-unsloth-ud-q2-k-xl": (16, -18, "left", "top", False),
         "ds41-unsloth-ud-iq1-s": (10, 22, "left", "bottom", False),
         "ds41-vcruz305-sage-rexl3-1.55bpw": (10, 14, "left", "bottom", False),
@@ -246,7 +250,7 @@ def chart_06_disk_pareto(models):
         lbl = SHORT_LABELS.get(arm, m["label"])
         if bold:
             lbl = f"{lbl}\n{x:.1f} GiB · {y:.2f}%"
-            c = HTR_COLORS[arm]
+            c = HTR_COLORS.get(arm, FMT_STYLE[m["format"]]["color"])
             box = dict(boxstyle="round,pad=0.28", fc="#FFFFFF", ec=c, lw=1.3, alpha=0.96)
         else:
             lbl = f"{lbl}"
@@ -276,7 +280,7 @@ def chart_06_disk_pareto(models):
 
     fig.suptitle("Storage Efficiency Frontier — Total Disk Footprint vs Top-1 Accuracy",
                  fontsize=14.2, fontweight="bold", y=0.965)
-    ax.set_title("4-bit lm4 Engram (~103 GiB) puts all three HTR-W1.1 builds on or near the Pareto frontier of all 45 QuantMark models",
+    ax.set_title("4-bit lm4 Engram (~103 GiB) puts all three HTR-W1.1 builds on or near the Pareto frontier of all 46 QuantMark models",
                  fontsize=9.6, color=MUTED, pad=10)
     add_footer(fig)
     fig.subplots_adjust(left=0.07, right=0.97, top=0.885, bottom=0.115)
@@ -293,7 +297,7 @@ def chart_07_routed_bpw_frontier(models):
     ax.plot([p[0] for p in front], [p[1] for p in front],
             linestyle="--", linewidth=1.6, color="#0F172A", alpha=0.45, zorder=2, label="Pareto frontier (routed bpw vs Top-1)")
 
-    for fmt in ["gguf", "exl3", "exlr8"]:
+    for fmt in ["gguf", "exl3", "exlr8", "cvq"]:
         st = FMT_STYLE[fmt]
         sub = [p for p in pts if p[2]["format"] == fmt]
         ax.scatter([p[0] for p in sub], [p[1] for p in sub],
@@ -363,7 +367,7 @@ def chart_07_routed_bpw_frontier(models):
         if arm in zann:
             dx, dy, ha, va, bold = zann[arm]
             lbl = SHORT_LABELS.get(arm, m["label"])
-            c = HTR_COLORS[arm] if bold else TEXT
+            c = HTR_COLORS.get(arm, FMT_STYLE[m["format"]]["color"]) if bold else TEXT
             axins.annotate(lbl, (x, y), xytext=(dx, dy), textcoords="offset points",
                            ha=ha, va=va, fontsize=6.9 if bold else 6.4,
                            fontweight="bold" if bold else "normal", color=c,
@@ -398,7 +402,7 @@ def chart_07_routed_bpw_frontier(models):
     ax.legend(handles=[htr_handle] + handles, loc="upper left", frameon=True,
               facecolor="#FFFFFF", edgecolor=BORDER, fontsize=8.2)
 
-    fig.suptitle("Routed MoE Efficiency Frontier — Routed bpw vs Top-1 Accuracy (45 Models)",
+    fig.suptitle("Routed MoE Efficiency Frontier — Routed bpw vs Top-1 Accuracy (46 Models)",
                  fontsize=14.2, fontweight="bold", y=0.965)
     ax.set_title("HTR-W1.1 1.65 ranks #1 among all 8 models ≤ 1.75 routed bpw; HTR-W1.1 3.125 hits 91.84% (#12 overall)",
                  fontsize=9.6, color=MUTED, pad=10)
@@ -417,7 +421,8 @@ def chart_08_per_domain_heatmap(models):
 
     panels = [
         ("~300–383 GiB Tier (3.125 / Q2_K_XL / IQ3_XXS / EXLR8)", [
-            ("htr-w11-3.125", "HTR-W1.1 3.125*  (307.6 GiB | 91.84%)"),
+            ("htr-w11-3.125", "HTR-W1.1 3.125*  (307.6 GiB | 92.05%)"),
+            ("ciru-cvq-v23-2.58bpw", "Ciru CVQ v2.3†  (369.4 GiB | 90.33%)"),
             ("ds41-exlr8-bit293", "EXLR8 2.93 bpw  (383.4 GiB | 91.88%)"),
             ("ds41-vcruz305-sage-rexl3-2.84bpw", "SAGE REXL3 2.84  (383.1 GiB | 91.46%)"),
             ("ds41-magnitudedev-iq3-xxs", "magdev IQ3_XXS  (303.5 GiB | 90.21%)"),
@@ -437,7 +442,7 @@ def chart_08_per_domain_heatmap(models):
     ]
 
     fig, axes = plt.subplots(2, 1, figsize=(13.6, 8.8), dpi=180,
-                             gridspec_kw={"height_ratios": [6, 8], "hspace": 0.42})
+                             gridspec_kw={"height_ratios": [7, 8], "hspace": 0.42})
 
     for ax, (title, rows, vmin, vmax) in zip(axes, panels):
         mat = np.array([[by_arm[a]["by_domain"][d]["kl_nats"] for d in domains] for a, _ in rows])
@@ -470,7 +475,7 @@ def chart_08_per_domain_heatmap(models):
                  fontsize=14.0, fontweight="bold", y=0.97)
     fig.text(
         0.5, 0.928,
-        "All 45 models (including HTR-W1.1 1.55, 1.65, 3.125) are exact full-vocab fp64 KL; "
+        "All 46 models are exact full-vocab fp64 KL (†Ciru CVQ v2.3 scored vs Native RCS on M5 Ultra); "
         "community receipts are exact full-vocab fp64 KL. Top-1 % shown in row labels is exact apples-to-apples.",
         ha="center", va="center", fontsize=8.4, color="#B45309", fontweight="bold",
     )

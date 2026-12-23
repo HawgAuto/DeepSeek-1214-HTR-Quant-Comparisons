@@ -58,7 +58,9 @@
           "kl_nats": 0.010398797532691734,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.018721611124328796,
+      "fidelity_pct": 98.14525496867009
     },
     {
       "src": "quantmark",
@@ -113,7 +115,9 @@
           "kl_nats": 0.010759328171176846,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.019880880704136628,
+      "fidelity_pct": 98.03154408370207
     },
     {
       "src": "quantmark",
@@ -168,7 +172,9 @@
           "kl_nats": 0.010667612792668807,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.019762678818095028,
+      "fidelity_pct": 98.04313228196429
     },
     {
       "src": "quantmark",
@@ -223,7 +229,9 @@
           "kl_nats": 0.009906975172197612,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.019171345713822265,
+      "fidelity_pct": 98.10112557671683
     },
     {
       "src": "quantmark",
@@ -278,7 +286,9 @@
           "kl_nats": 0.01350139578950316,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.021179810478952295,
+      "fidelity_pct": 97.90429065674525
     },
     {
       "src": "quantmark",
@@ -333,7 +343,9 @@
           "kl_nats": 0.013784200054335553,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.023400596998524,
+      "fidelity_pct": 97.68710737595802
     },
     {
       "src": "quantmark",
@@ -388,7 +400,9 @@
           "kl_nats": 0.012703467103006395,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.024014493545701843,
+      "fidelity_pct": 97.6271560018897
     },
     {
       "src": "quantmark",
@@ -443,7 +457,9 @@
           "kl_nats": 0.017052038048593968,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.028539778279293864,
+      "fidelity_pct": 97.18636343141496
     },
     {
       "src": "quantmark",
@@ -498,7 +514,9 @@
           "kl_nats": 0.01914615828644249,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.03271724616190567,
+      "fidelity_pct": 96.78121735111304
     },
     {
       "src": "quantmark",
@@ -553,7 +571,9 @@
           "kl_nats": 0.02167220467516107,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.0363800849442516,
+      "fidelity_pct": 96.42737179002947
     },
     {
       "src": "quantmark",
@@ -608,7 +628,9 @@
           "kl_nats": 0.0230870295807019,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.03867938928867387,
+      "fidelity_pct": 96.20591061603957
     },
     {
       "src": "htr",
@@ -677,7 +699,9 @@
       "top5_hit_rate": 0.997356,
       "d_nll": 0.004094,
       "ppl_student": 5.197979,
-      "ppl_teacher": 5.176743
+      "ppl_teacher": 5.176743,
+      "macro_all_kl": 0.03598156438346105,
+      "fidelity_pct": 96.46580773855999
     },
     {
       "src": "quantmark",
@@ -732,7 +756,9 @@
           "kl_nats": 0.02446727958137656,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.041626262642062636,
+      "fidelity_pct": 95.9228213006505
     },
     {
       "src": "quantmark",
@@ -787,7 +813,9 @@
           "kl_nats": 0.025801668651882843,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.04046466605032007,
+      "fidelity_pct": 96.03430966265833
     },
     {
       "src": "quantmark",
@@ -842,7 +870,9 @@
           "kl_nats": 0.02825952948769521,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.04459466564209145,
+      "fidelity_pct": 95.63850590024259
     },
     {
       "src": "quantmark",
@@ -897,7 +927,9 @@
           "kl_nats": 0.034787072028067405,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.04826497152674194,
+      "fidelity_pct": 95.2881267219517
     },
     {
       "src": "quantmark",
@@ -952,7 +984,9 @@
           "kl_nats": 0.03407822938961122,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.05279887698349004,
+      "fidelity_pct": 94.85707727136999
     },
     {
       "src": "quantmark",
@@ -1007,7 +1041,9 @@
           "kl_nats": 0.02668670133649587,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.051522136300851805,
+      "fidelity_pct": 94.97826250555616
     },
     {
       "src": "quantmark",
@@ -1062,7 +1098,9 @@
           "kl_nats": 0.03256593340685617,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.05096939491031895,
+      "fidelity_pct": 95.03077543414146
     },
     {
       "src": "quantmark",
@@ -1117,7 +1155,9 @@
           "kl_nats": 0.039246860487781636,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.05855744016339866,
+      "fidelity_pct": 94.31240656433424
     },
     {
       "src": "quantmark",
@@ -1172,7 +1212,9 @@
           "kl_nats": 0.044253072578957,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.06431168744278838,
+      "fidelity_pct": 93.77126807095225
     },
     {
       "src": "quantmark",
@@ -1227,7 +1269,9 @@
           "kl_nats": 0.04197315193124696,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.06833969222717788,
+      "fidelity_pct": 93.3943166452613
     },
     {
       "src": "quantmark",
@@ -1282,7 +1326,9 @@
           "kl_nats": 0.04843477338245914,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.07455962860051288,
+      "fidelity_pct": 92.81521279964402
     },
     {
       "src": "quantmark",
@@ -1337,7 +1383,9 @@
           "kl_nats": 0.05344346494431361,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.08596567537325725,
+      "fidelity_pct": 91.76257278401907
     },
     {
       "src": "quantmark",
@@ -1392,7 +1440,9 @@
           "kl_nats": 0.055794204832111054,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.089832105543554,
+      "fidelity_pct": 91.4084642132726
     },
     {
       "src": "quantmark",
@@ -1447,7 +1497,9 @@
           "kl_nats": 0.06076165658151251,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.09488949883241193,
+      "fidelity_pct": 90.94734267914204
     },
     {
       "src": "quantmark",
@@ -1502,7 +1554,9 @@
           "kl_nats": 0.05878149863369854,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.09954553155200255,
+      "fidelity_pct": 90.52487315504523
     },
     {
       "src": "quantmark",
@@ -1557,7 +1611,9 @@
           "kl_nats": 0.06140319319883633,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.10349240877887603,
+      "fidelity_pct": 90.16828675899066
     },
     {
       "src": "quantmark",
@@ -1612,7 +1668,9 @@
           "kl_nats": 0.06019216313854042,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.09881603852130398,
+      "fidelity_pct": 90.59093451183678
     },
     {
       "src": "quantmark",
@@ -1667,7 +1725,9 @@
           "kl_nats": 0.06903605342118446,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.11809426736742187,
+      "fidelity_pct": 88.86122815258013
     },
     {
       "src": "quantmark",
@@ -1722,7 +1782,9 @@
           "kl_nats": 0.08689402022908806,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.1351585992511894,
+      "fidelity_pct": 87.35773519867114
     },
     {
       "src": "quantmark",
@@ -1777,7 +1839,9 @@
           "kl_nats": 0.09321119938556752,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.14466004312985742,
+      "fidelity_pct": 86.531641337338
     },
     {
       "src": "quantmark",
@@ -1832,7 +1896,9 @@
           "kl_nats": 0.09265549291769744,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.14736501987412426,
+      "fidelity_pct": 86.29789154627862
     },
     {
       "src": "quantmark",
@@ -1887,7 +1953,9 @@
           "kl_nats": 0.10280966520229964,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.1590185181941392,
+      "fidelity_pct": 85.29805631632115
     },
     {
       "src": "quantmark",
@@ -1942,7 +2010,9 @@
           "kl_nats": 0.1134055504816004,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.18479528550038776,
+      "fidelity_pct": 83.12744403658786
     },
     {
       "src": "quantmark",
@@ -1997,7 +2067,9 @@
           "kl_nats": 0.11860724770169331,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.1947325949338365,
+      "fidelity_pct": 82.3054717633409
     },
     {
       "src": "htr",
@@ -2066,7 +2138,9 @@
       "top5_hit_rate": 0.972299,
       "d_nll": 0.116953,
       "ppl_student": 5.819004,
-      "ppl_teacher": 5.176743
+      "ppl_teacher": 5.176743,
+      "macro_all_kl": 0.18557740000697817,
+      "fidelity_pct": 83.0624542747417
     },
     {
       "src": "quantmark",
@@ -2121,7 +2195,9 @@
           "kl_nats": 0.15359166793051043,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.21205480958559156,
+      "fidelity_pct": 80.89203597617475
     },
     {
       "src": "quantmark",
@@ -2176,7 +2252,9 @@
           "kl_nats": 0.13432857964811087,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.20871574348415262,
+      "fidelity_pct": 81.16259128102612
     },
     {
       "src": "htr",
@@ -2245,7 +2323,9 @@
       "top5_hit_rate": 0.96818,
       "d_nll": 0.127777,
       "ppl_student": 5.882334,
-      "ppl_teacher": 5.176743
+      "ppl_teacher": 5.176743,
+      "macro_all_kl": 0.2043865359794354,
+      "fidelity_pct": 81.5147226552247
     },
     {
       "src": "quantmark",
@@ -2300,7 +2380,9 @@
           "kl_nats": 0.1632540429021241,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.2511169799969212,
+      "fidelity_pct": 77.79313638274736
     },
     {
       "src": "quantmark",
@@ -2355,7 +2437,9 @@
           "kl_nats": 0.14953193282497904,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.25121636710337153,
+      "fidelity_pct": 77.78540513222025
     },
     {
       "src": "quantmark",
@@ -2410,7 +2494,9 @@
           "kl_nats": 0.16008036709175127,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.2618906710315803,
+      "fidelity_pct": 76.95951581530676
     },
     {
       "src": "quantmark",
@@ -2465,7 +2551,9 @@
           "kl_nats": 0.1836353257480661,
           "scored_tokens": 4065
         }
-      }
+      },
+      "macro_all_kl": 0.2672056236611444,
+      "fidelity_pct": 76.55156471508162
     },
     {
       "src": "quantmark",
@@ -2520,6 +2608,86 @@
           "kl_nats": 0.29287784457236604,
           "scored_tokens": 4065
         }
+      },
+      "macro_all_kl": 0.5285041389360575,
+      "fidelity_pct": 58.94860997943551
+    },
+    {
+      "src": "ciru_rcs_quantmark",
+      "arm": "ciru-cvq-v23-2.58bpw",
+      "label": "Ciru CVQ v2.3 (2.58 bpw MoE, W8 head)",
+      "format": "cvq",
+      "hf_repo": "ciruai/M5-Ultra-256-CVQ-DeepSeek-V4.1-Flash",
+      "disk_size_gib": 369.35,
+      "decoder_size_gib": 180.224,
+      "engram_size_gib": 189.127,
+      "routed_bpw": 2.58,
+      "effective_bpw": null,
+      "top1_match_rate": 0.9033030024765561,
+      "kl_mode": "exact_full_vocab_fp64_vs_native_rcs",
+      "mean_kl_nats": 0.0620315961453229,
+      "macro_all_kl": 0.05871846798355014,
+      "fidelity_pct": 94.29722086578471,
+      "by_domain": {
+        "agentic": {
+          "kl_nats": 0.013437489864483763,
+          "top1_match_rate": 0.9521296645307199,
+          "scored_tokens": 2653
+        },
+        "canary_legal": {
+          "kl_nats": 0.06017408541812006,
+          "top1_match_rate": 0.9052933192580305,
+          "scored_tokens": 13262
+        },
+        "canary_literary": {
+          "kl_nats": 0.06855401819349478,
+          "top1_match_rate": 0.8851930544362224,
+          "scored_tokens": 13649
+        },
+        "canary_scientific": {
+          "kl_nats": 0.05939839404916028,
+          "top1_match_rate": 0.9173122650916622,
+          "scored_tokens": 13037
+        },
+        "canary_syslogs": {
+          "kl_nats": 0.04536896521465145,
+          "top1_match_rate": 0.9182973860877017,
+          "scored_tokens": 7001
+        },
+        "code": {
+          "kl_nats": 0.05355640145028254,
+          "top1_match_rate": 0.952276707530648,
+          "scored_tokens": 2284
+        },
+        "multilingual": {
+          "kl_nats": 0.09016584622466273,
+          "top1_match_rate": 0.8878641794173129,
+          "scored_tokens": 4771
+        },
+        "prose": {
+          "kl_nats": 0.045559150180639926,
+          "top1_match_rate": 0.9223512336719883,
+          "scored_tokens": 5512
+        },
+        "realmark_sessions": {
+          "kl_nats": 0.11413414571875843,
+          "top1_match_rate": 0.8152482269503546,
+          "scored_tokens": 5640
+        },
+        "reasoning": {
+          "kl_nats": 0.0368361835212474,
+          "top1_match_rate": 0.9419434194341944,
+          "scored_tokens": 4065
+        }
+      },
+      "reference_note": "Exact full-vocab FP64 vs Native FP8+MXFP4 on Ciru RCS (M5 Ultra 512 GiB). Vs QuantMark PyTorch teacher pack (top-20 API lower bound on KL): CVQ macro KL >= 0.046433 (fid <= 95.46%, top-1 89.94%); Native RCS macro KL >= 0.011301 (fid <= 98.88%, top-1 95.29%). Disk size 369.350 GiB = 180.224 GiB CVQ decoder + 189.127 GiB native Engram.",
+      "vs_teacher_top20_bound": {
+        "cvq_macro_kl_lb": 0.04643327467994611,
+        "cvq_fidelity_ub_pct": 95.46282563208224,
+        "cvq_top1_match_rate": 0.8994072961015109,
+        "native_macro_kl_lb": 0.011301417008138576,
+        "native_fidelity_ub_pct": 98.87622041099152,
+        "native_top1_match_rate": 0.9529315190472215
       }
     }
   ]
